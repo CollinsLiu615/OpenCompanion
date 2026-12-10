@@ -794,6 +794,61 @@ header .bk:active{color:var(--accent2)}
 #aiNotice .ft button.primary{background:var(--accent);border-color:transparent;color:#fff}
 #aiNotice .ft button:disabled{opacity:.4;cursor:not-allowed}
 
+
+/* ══════ 语言选择（第一屏）══════ */
+#langPick{position:fixed;inset:0;background:var(--bg);z-index:1030;display:none;
+          align-items:center;justify-content:center;padding:24px}
+#langPick.on{display:flex}
+#langPick .lp{width:100%;max-width:360px;text-align:center}
+#langPick .lpIcon{width:56px;height:56px;image-rendering:pixelated;margin-bottom:16px;opacity:.95}
+#langPick .lpBrand{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;
+                   color:var(--dim2);font-weight:800;margin-bottom:26px}
+#langPick .lpList{display:flex;flex-direction:column;gap:10px}
+#langPick .lpRow{display:flex;align-items:center;gap:14px;width:100%;padding:17px 18px;
+                 border:var(--bd) solid var(--line2);border-radius:var(--r-lg);
+                 background:var(--card);color:var(--fg);font:inherit;cursor:pointer;
+                 text-align:left;transition:none}
+#langPick .lpRow:active{border-color:var(--accent);background:var(--card2)}
+#langPick .lpRow.on{border-color:var(--accent);box-shadow:var(--shadow)}
+#langPick .lpNative{font-size:16.5px;font-weight:800;letter-spacing:var(--hdLs)}
+#langPick .lpLatin{margin-left:auto;font-size:11px;color:var(--dim2);
+                   letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+#langPick .lpHint{margin-top:26px;font-size:11px;line-height:1.9;color:var(--dim2)}
+#langPick #lpCancel{margin:18px 0 0;background:none;border:none;box-shadow:none;
+                    padding:10px;font:inherit;font-size:13.5px;color:var(--dim);
+                    cursor:pointer;width:auto}
+
+/* ══════ 快速开始 ══════ */
+#quickStart{position:fixed;inset:0;background:var(--bg);z-index:1025;display:none;
+            flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 24px
+                    calc(22px + env(safe-area-inset-bottom))}
+#quickStart.on{display:flex}
+#quickStart .qsTop{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
+#quickStart .qsStep{font-size:11px;letter-spacing:1.6px;color:var(--dim2);font-weight:800}
+#quickStart .qsSkip{background:none;border:none;box-shadow:none;margin:0;
+                    padding:8px 0;font:inherit;font-size:13px;font-weight:600;
+                    color:var(--dim);cursor:pointer;width:auto}
+#quickStart .qsBody{flex:1;display:flex;flex-direction:column;justify-content:center;
+                    min-height:0;overflow-y:auto;padding:20px 0}
+/* 大号序号当背景层用，压得很淡，只负责给版面一个锚点 */
+#quickStart .qsNum{font-size:96px;font-weight:900;line-height:.9;letter-spacing:-6px;
+                   color:var(--accent);opacity:.18;margin-bottom:-8px;user-select:none}
+#quickStart .qsRule{width:40px;height:3px;background:var(--accent);margin:0 0 18px;flex:0 0 auto}
+#quickStart .qsBody h2{font-size:27px;font-weight:900;letter-spacing:var(--hdLs);
+                       line-height:1.3;margin:0 0 16px;color:var(--fg)}
+#quickStart .qsBody p{font-size:15px;line-height:1.9;color:var(--dim);margin:0;max-width:32em}
+#quickStart .qsDots{display:flex;gap:7px;justify-content:center;padding:16px 0;flex:0 0 auto}
+#quickStart .qsDot{width:6px;height:6px;border-radius:3px;background:var(--line2);
+                   }
+#quickStart .qsDot.on{width:20px;background:var(--accent)}
+#quickStart .qsFt{flex:0 0 auto}
+#quickStart .qsBtn{width:100%;padding:16px;border:none;border-radius:var(--r-lg);
+                   background:var(--accent);color:#fff;font:inherit;font-size:15px;
+                   font-weight:800;cursor:pointer;letter-spacing:.5px}
+
+/* 「我」页的语言行 */
+#sMe .langRow{display:flex;align-items:center;gap:12px}
+
 /* ══════ 协议门 ══════ */
 #consent{position:fixed;inset:0;background:var(--bg);z-index:1020;display:none;
          align-items:center;justify-content:center;padding:14px}
@@ -979,22 +1034,22 @@ header .bk:active{color:var(--accent2)}
 
 
 <!-- ══════ 底部导航（微信式：左对话 / 右设置）══════ -->
-<nav id="tabbar" class="tabbar" aria-label="主导航">
+<nav id="tabbar" class="tabbar" data-i18n-aria="nav.main" aria-label="主导航">
   <div class="tabIndicator" id="tabIndicator"></div>
-  <button class="tab" data-tab="chat" aria-label="聊天">
+  <button class="tab" data-tab="chat" data-i18n-aria="nav.chat" aria-label="聊天">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4 4v-4h-.5A2.5 2.5 0 0 1 4 13.5z"/>
     </svg>
-    <span>聊天</span>
+    <span data-i18n="nav.chat">聊天</span>
   </button>
-  <button class="tab" data-tab="settings" aria-label="我">
+  <button class="tab" data-tab="settings" data-i18n-aria="nav.me" aria-label="我">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="8" r="3.6"/>
       <path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/>
     </svg>
-    <span>我</span>
+    <span data-i18n="nav.me">我</span>
   </button>
 </nav>
 
@@ -1009,35 +1064,65 @@ header .bk:active{color:var(--accent2)}
     <img id="bzMark" src="brand/benzene.png" alt="">
     <div id="bzWord">Benzene AI Studio</div>
   </div>
-  <div id="skipHint">点击跳过</div>
+  <div id="skipHint" data-i18n="splash.skip">点击跳过</div>
 </div>
 <div id="blackout"></div>
+
+
+<!-- ══════ 语言选择（第一次进入的第一屏）══════ -->
+<div id="langPick">
+  <div class="lp">
+    <img src="brand/icon-96.png" class="lpIcon" alt="">
+    <div class="lpBrand">OpenCompanion</div>
+    <div id="langList" class="lpList"></div>
+    <div class="lpHint">选择后随时可以更改<br>You can change this anytime · あとから変更できます</div>
+    <button id="lpCancel" data-i18n="common.cancel" style="display:none">取消</button>
+  </div>
+</div>
+
+<!-- ══════ 快速开始（同意协议后、正式使用前）══════ -->
+<div id="quickStart">
+  <div class="qsTop">
+    <div class="qsStep" id="qsStep">1 / 4</div>
+    <button class="qsSkip" id="qsSkip" data-i18n="qs.skip">跳过</button>
+  </div>
+  <div class="qsBody">
+    <div class="qsNum" id="qsNum">01</div>
+    <div class="qsRule"></div>
+    <h2 id="qsTitle"></h2>
+    <p id="qsText"></p>
+  </div>
+  <div class="qsDots" id="qsDots"></div>
+  <div class="qsFt">
+    <button class="qsBtn" id="qsNext" data-i18n="qs.next">下一步</button>
+  </div>
+</div>
 
 <!-- ══════ 协议门 ══════ -->
 <div id="consent">
   <div class="box">
     <div class="hd">
-      <h2>用户协议与隐私政策</h2>
-      <p>版本 v1.1 · 生效日期 2026 年 11 月 27 日</p>
+      <h2 data-i18n="consent.title">用户协议与隐私政策</h2>
+      <p data-i18n="consent.version">版本 v1.2 · 生效日期 2026 年 12 月 10 日</p>
     </div>
     <div class="bd" id="consentBody"></div>
     <div class="chk">
       <input type="checkbox" id="agreeChk">
-      <label for="agreeChk">我已阅读并同意《用户协议与隐私政策》的全部条款，并已理解人设与对话内容将发送至我选择的第三方 AI 服务</label>
+      <label for="agreeChk" data-i18n="consent.check">我已阅读并同意《用户协议与隐私政策》的全部条款，并已理解人设与对话内容将发送至我选择的第三方 AI 服务</label>
     </div>
-    <div class="warn" id="warn">请先勾选上方选项，才能继续。</div>
+    <div class="warn" id="warn" data-i18n="consent.warn">请先勾选上方选项，才能继续。</div>
     <div class="ft">
-      <button id="btnDecline">不同意，退出</button>
-      <button id="btnAgree" disabled>我已阅读并同意</button>
+      <button id="btnDecline" data-i18n="consent.decline">不同意，退出</button>
+      <button id="btnAgree" disabled data-i18n="consent.agree">我已阅读并同意</button>
     </div>
   </div>
 </div>
 
 <!-- ══════ 退出态 ══════ -->
 <div id="bye">
-  <h2>已停止使用</h2>
-  <p>您未同意《用户协议与隐私政策》，本软件无法继续使用。</p>
-  <button class="again" id="btnAgain">重新阅读协议</button>
+  <h2 data-i18n="bye.title">已停止使用</h2>
+  <p data-i18n="bye.desc">您未同意《用户协议与隐私政策》，本软件无法继续使用。</p>
+  <button class="again" id="btnAgain" data-i18n="bye.again">重新阅读协议</button>
 </div>
 
 <!-- ① 配置 -->
@@ -1045,21 +1130,21 @@ header .bk:active{color:var(--accent2)}
   <div class="screenTop">
     <div style="flex:1">
       <div class="steps"><span class="stp on">1</span><span class="stp">2</span><span class="stp">3</span></div>
-      <h1>连接 AI</h1>
-      <div class="sub" style="margin-bottom:0;margin-top:8px">
+      <h1 data-i18n="w1.title">连接 AI</h1>
+      <div class="sub" style="margin-bottom:0;margin-top:8px" data-i18n="w1.sub">
         本软件不自带 AI 能力，需填写你自己的接口信息</div>
     </div>
-    <button class="closeX" data-quit="1" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="closeX" data-quit="1" data-i18n-aria="common.close" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="sub"></div>
-  <label>接口地址（base_url）</label>
-  <input id="base_url" placeholder="https://你的服务商域名/v1" autocapitalize=off autocorrect=off spellcheck=false>
-  <label>API Key</label>
-  <input id="api_key" type="password" placeholder="粘贴你的 API Key" autocapitalize=off autocorrect=off spellcheck=false>
-  <label>模型名</label>
-  <input id="model" placeholder="你的服务商提供的模型名" autocapitalize=off autocorrect=off spellcheck=false>
-  <button id="btn-test" class="ghost">测试连接</button>
-  <button id="btn-next1">下一步</button>
+  <label data-i18n="w1.baseUrl">接口地址（base_url）</label>
+  <input id="base_url" data-i18n-ph="w1.baseUrlPh" placeholder="https://你的服务商域名/v1" autocapitalize=off autocorrect=off spellcheck=false>
+  <label data-i18n="w1.apiKey">API Key</label>
+  <input id="api_key" type="password" data-i18n-ph="w1.apiKeyPh" placeholder="粘贴你的 API Key" autocapitalize=off autocorrect=off spellcheck=false>
+  <label data-i18n="w1.model">模型名</label>
+  <input id="model" data-i18n-ph="w1.modelPh" placeholder="你的服务商提供的模型名" autocapitalize=off autocorrect=off spellcheck=false>
+  <button id="btn-test" class="ghost" data-i18n="w1.test">测试连接</button>
+  <button id="btn-next1" data-i18n="w1.next">下一步</button>
   <div class="msg" id="m1"></div>
 </div>
 
@@ -1067,38 +1152,38 @@ header .bk:active{color:var(--accent2)}
 <div class="sheet maskSheet" id="aiNotice">
   <div class="box">
     <div class="hd">
-      <h2>开始前，请先了解</h2>
-      <p>这一步会决定你的数据发往哪里</p>
+      <h2 data-i18n="notice.title">开始前，请先了解</h2>
+      <p data-i18n="notice.sub">这一步会决定你的数据发往哪里</p>
     </div>
     <div class="bd">
-      <p><strong>对话不是发生在这台手机上，而是发生在你选择的 AI 服务商那里。</strong></p>
+      <p data-i18n-html="notice.lead"><strong>对话不是发生在这台手机上，而是发生在你选择的 AI 服务商那里。</strong></p>
 
-      <h3>会发送什么</h3>
-      <p>每次发送消息时，本软件会把你写的<strong>角色人设、完整对话历史、这次输入的内容</strong>
+      <h3 data-i18n="notice.h1">会发送什么</h3>
+      <p data-i18n-html="notice.p1">每次发送消息时，本软件会把你写的<strong>角色人设、完整对话历史、这次输入的内容</strong>
       一起发送到你刚填写的接口地址。创建角色时，你填的名字和描述也会发过去。</p>
-      <p><strong>不会发送</strong>：设备信息、位置、通讯录、相册、已安装应用清单。头像只存本地。</p>
+      <p data-i18n-html="notice.p1b"><strong>不会发送</strong>：设备信息、位置、通讯录、相册、已安装应用清单。头像只存本地。</p>
 
-      <h3>发给谁</h3>
-      <p>接收方就是你上面填的接口地址对应的公司。本软件不知道它在哪、怎么处理数据——
+      <h3 data-i18n="notice.h2">发给谁</h3>
+      <p data-i18n-html="notice.p2">接收方就是你上面填的接口地址对应的公司。本软件不知道它在哪、怎么处理数据——
       <strong>这取决于你填了谁</strong>。请确认你信任这家服务商。</p>
 
-      <h3>如果是境外服务</h3>
-      <p>若你填的是境外服务商（如 OpenAI、Anthropic、Google），你的人设和对话内容
+      <h3 data-i18n="notice.h3">如果是境外服务</h3>
+      <p data-i18n-html="notice.p3">若你填的是境外服务商（如 OpenAI、Anthropic、Google），你的人设和对话内容
       <strong>将传输到中国大陆境外</strong>。建议先查阅该服务商的隐私政策与数据存储地区。</p>
 
-      <h3>给你的建议</h3>
-      <p>不要在对话里透露身份证号、银行卡号、病历、精确住址等敏感信息。</p>
+      <h3 data-i18n="notice.h4">给你的建议</h3>
+      <p data-i18n="notice.p4">不要在对话里透露身份证号、银行卡号、病历、精确住址等敏感信息。</p>
 
-      <p style="margin-top:14px;color:var(--dim)">本软件自身不保存也不经手你的任何对话内容，
+      <p style="margin-top:14px;color:var(--dim)" data-i18n="notice.tail">本软件自身不保存也不经手你的任何对话内容，
       全部数据只存在这台手机上。协议全文见「设置 → 我 → 关于」。</p>
     </div>
     <div class="chk">
       <input type="checkbox" id="aiNoticeChk">
-      <label for="aiNoticeChk">我已了解我的对话内容会被发送至我选择的第三方服务</label>
+      <label for="aiNoticeChk" data-i18n="notice.check">我已了解我的对话内容会被发送至我选择的第三方服务</label>
     </div>
     <div class="ft">
-      <button id="btnNoticeBack">返回修改</button>
-      <button class="primary" id="btnNoticeOk" disabled>继续</button>
+      <button id="btnNoticeBack" data-i18n="notice.back">返回修改</button>
+      <button class="primary" id="btnNoticeOk" disabled data-i18n="notice.ok">继续</button>
     </div>
   </div>
 </div>
@@ -1108,21 +1193,21 @@ header .bk:active{color:var(--accent2)}
   <div class="screenTop">
     <div style="flex:1">
       <div class="steps"><span class="stp done">1</span><span class="stp on">2</span><span class="stp">3</span></div>
-      <h1>它是个什么样的人</h1>
-      <div class="sub" style="margin-bottom:0">用大白话写，AI 会帮你写成完整人设</div>
+      <h1 data-i18n="w2.title">它是个什么样的人</h1>
+      <div class="sub" style="margin-bottom:0" data-i18n="w2.sub">用大白话写，AI 会帮你写成完整人设</div>
     </div>
-    <button class="closeX" data-quit="1" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="closeX" data-quit="1" data-i18n-aria="common.close" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="sub"></div>
-  <label>名字</label>
-  <input id="name" placeholder="给它起个名字">
-  <label>一句话描述</label>
-  <textarea id="brief" placeholder="嘴硬心软的女大学生，会吐槽我但很关心我"></textarea>
-  <button id="btn-refine">让 AI 写完整人设</button>
-  <button id="btn-back1" class="ghost">取消，返回</button>
+  <label data-i18n="w2.name">名字</label>
+  <input id="name" data-i18n-ph="w2.namePh" placeholder="给它起个名字">
+  <label data-i18n="w2.brief">一句话描述</label>
+  <textarea id="brief" data-i18n-ph="w2.briefPh" placeholder="嘴硬心软的女大学生，会吐槽我但很关心我"></textarea>
+  <button id="btn-refine" data-i18n="w2.refine">让 AI 写完整人设</button>
+  <button id="btn-back1" class="ghost" data-i18n="w2.cancel">取消，返回</button>
   <div class="msg" id="m2"></div>
   <div style="text-align:center;margin-top:22px">
-    <span id="btnQuit2" style="font-size:12.5px;color:var(--dim);text-decoration:underline;cursor:pointer">
+    <span id="btnQuit2" data-i18n="w2.quit" style="font-size:12.5px;color:var(--dim);text-decoration:underline;cursor:pointer">
       退出创建
     </span>
   </div>
@@ -1133,23 +1218,23 @@ header .bk:active{color:var(--accent2)}
   <div class="screenTop">
     <div style="flex:1">
       <div class="steps"><span class="stp done">1</span><span class="stp done">2</span><span class="stp on">3</span></div>
-      <h1>完整人设</h1>
-      <div class="sub" style="margin-bottom:0">不满意直接改</div>
+      <h1 data-i18n="w3.title">完整人设</h1>
+      <div class="sub" style="margin-bottom:0" data-i18n="w3.sub">不满意直接改</div>
     </div>
-    <button class="closeX" data-quit="1" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="closeX" data-quit="1" data-i18n-aria="common.close" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="sub"></div>
   <textarea id="persona" style="min-height:260px;font-size:16px;line-height:1.7"></textarea>
-  <label>头像</label>
+  <label data-i18n="w3.avatar">头像</label>
   <div class="av">
     <img id="avpre" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' fill='%231e2430'/%3E%3Ctext x='36' y='46' font-size='26' text-anchor='middle' fill='%235f6775'%3E%3F%3C/text%3E%3C/svg%3E">
     <input type="file" id="avatar" accept="image/*" style="font-size:12px;border:none;background:none;padding:0">
   </div>
-  <button id="btn-save">完成</button>
-  <button id="btn-again" class="ghost">重新生成</button>
+  <button id="btn-save" data-i18n="w3.save">完成</button>
+  <button id="btn-again" class="ghost" data-i18n="w3.again">重新生成</button>
   <div class="msg" id="m3"></div>
   <div style="text-align:center;margin-top:22px">
-    <span id="btnQuit3" style="font-size:12.5px;color:var(--dim);text-decoration:underline;cursor:pointer">
+    <span id="btnQuit3" data-i18n="w3.quit" style="font-size:12.5px;color:var(--dim);text-decoration:underline;cursor:pointer">
       退出创建
     </span>
   </div>
@@ -1158,8 +1243,8 @@ header .bk:active{color:var(--accent2)}
 <!-- 列表 -->
 <div class="screen" id="sList">
   <div class="wxHd">
-    <h1 class="wxTitle">聊天</h1>
-    <button class="wxAdd" id="btnNewTop" aria-label="新建伴侣">
+    <h1 class="wxTitle" data-i18n="list.title">聊天</h1>
+    <button class="wxAdd" id="btnNewTop" data-i18n-aria="list.new" aria-label="新建伴侣">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
            stroke="currentColor" stroke-width="2" stroke-linecap="square">
         <path d="M12 5v14M5 12h14"/>
@@ -1172,7 +1257,7 @@ header .bk:active{color:var(--accent2)}
 <!-- 聊天 -->
 <div id="chatScreen">
   <header>
-    <button class="bk" id="btnList" aria-label="返回">
+    <button class="bk" id="btnList" data-i18n-aria="chat.back" aria-label="返回">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M15 19l-7-7 7-7"/>
@@ -1180,28 +1265,39 @@ header .bk:active{color:var(--accent2)}
     </button>
     <div class="chWho">
       <div class="nm"><span id="chNm"></span><span class="aiTag">AI</span></div>
-      <div class="st">虚拟角色 · 回复由 AI 生成</div>
+      <div class="st" data-i18n="chat.sub">虚拟角色 · 回复由 AI 生成</div>
     </div>
     <!-- 点头像进伴侣设定：人设、头像、定时问候都在那里 -->
-    <button class="chAvBtn" id="btnPersona" aria-label="伴侣设定">
+    <button class="chAvBtn" id="btnPersona" data-i18n-aria="chat.persona" aria-label="伴侣设定">
       <img id="chAv" style="display:none"><div class="ph" id="chPh">?</div>
     </button>
   </header>
   <div id="log"></div>
   <div id="bar">
-    <textarea id="msg" rows="1" placeholder="说点什么…"></textarea>
-    <button id="send">发送</button>
+    <textarea id="msg" rows="1" data-i18n-ph="chat.ph" placeholder="说点什么…"></textarea>
+    <button id="send" data-i18n="chat.send">发送</button>
   </div>
 </div>
 
 <!-- ══════ 设置面板 ══════ -->
 <div class="screen" id="sMe">
   <div class="wxHd">
-    <h1 class="wxTitle">我</h1>
+    <h1 class="wxTitle" data-i18n="me.title">我</h1>
   </div>
   <div>
     <div class="sblock">
-      <h4>外观</h4>
+      <h4 data-i18n="me.appearance">外观</h4>
+      <button class="rowBtn" id="btnLang">
+        <span class="rowIco"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>
+        </svg></span>
+        <span class="rowMain">
+          <span class="rowTitle" data-i18n="me.language">语言</span>
+          <span class="rowSub" id="rowLangName">简体中文</span>
+        </span>
+        <span class="rowGo">›</span>
+      </button>
       <button class="rowBtn" id="btnAppearance">
         <span class="rowIco" id="rowThemeSw">
           <i style="background:var(--bg)"></i>
@@ -1209,7 +1305,7 @@ header .bk:active{color:var(--accent2)}
           <i style="background:var(--fg)"></i>
         </span>
         <span class="rowMain">
-          <span class="rowTitle">主题风格</span>
+          <span class="rowTitle" data-i18n="me.theme">主题风格</span>
           <span class="rowSub" id="rowThemeName">赤潮</span>
         </span>
         <span class="rowGo">›</span>
@@ -1217,7 +1313,7 @@ header .bk:active{color:var(--accent2)}
       <button class="rowBtn" id="btnAboutRow">
         <span class="rowIco">ⓘ</span>
         <span class="rowMain">
-          <span class="rowTitle">关于 OpenCompanion</span>
+          <span class="rowTitle" data-i18n="me.about">关于 OpenCompanion</span>
           <span class="rowSub" id="rowVer">v0.1.1</span>
         </span>
         <span class="rowGo">›</span>
@@ -1225,9 +1321,9 @@ header .bk:active{color:var(--accent2)}
     </div>
 
     <div class="sblock">
-      <h4>账号</h4>
-      <button class="sbtn danger" id="btnLogout">注销账号</button>
-      <div class="hint">会删除本机全部数据，包括 API 配置、所有人设、头像与聊天记录。</div>
+      <h4 data-i18n="me.account">账号</h4>
+      <button class="sbtn danger" id="btnLogout" data-i18n="me.logout">注销账号</button>
+      <div class="hint" data-i18n="me.logoutHint">会删除本机全部数据，包括 API 配置、所有人设、头像与聊天记录。</div>
     </div>
   </div>
 </div>
@@ -1237,46 +1333,46 @@ header .bk:active{color:var(--accent2)}
 <div class="sheet" id="personaSheet">
   <div class="sheetHd">
     <button class="xbtn backBtn" id="btnPersonaBack">‹</button>
-    <h3>伴侣设定</h3>
+    <h3 data-i18n="ps.title">伴侣设定</h3>
     <div style="width:36px"></div>
   </div>
   <div class="sheetBd">
 
     <div class="sblock">
-      <h4>人设</h4>
+      <h4 data-i18n="ps.persona">人设</h4>
       <div class="avrow">
         <img id="setAv" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' fill='%231e2430'/%3E%3Ctext x='36' y='46' font-size='26' text-anchor='middle' fill='%235f6775'%3E%3F%3C/text%3E%3C/svg%3E">
         <div style="flex:1">
           <input type="file" id="setAvFile" accept="image/*" style="font-size:12px;border:none;background:none;padding:0">
-          <div class="hint">更换头像，自动裁成正方形</div>
+          <div class="hint" data-i18n="ps.avatarHint">更换头像，自动裁成正方形</div>
         </div>
       </div>
-      <label>名字</label>
-      <input id="setName" placeholder="角色名字">
-      <label>一句话简介</label>
-      <input id="setBrief" placeholder="当初的描述">
-      <label>完整人设</label>
+      <label data-i18n="ps.name">名字</label>
+      <input id="setName" data-i18n-ph="ps.namePh" placeholder="角色名字">
+      <label data-i18n="ps.brief">一句话简介</label>
+      <input id="setBrief" data-i18n-ph="ps.briefPh" placeholder="当初的描述">
+      <label data-i18n="ps.full">完整人设</label>
       <textarea id="setPersona" rows="10"></textarea>
-      <button class="sbtn primary" id="btnSavePersona">保存修改</button>
+      <button class="sbtn primary" id="btnSavePersona" data-i18n="ps.save">保存修改</button>
     </div>
 
     <div class="sblock">
-      <h4>定时问候</h4>
+      <h4 data-i18n="ps.schedule">定时问候</h4>
       <div id="schedList"></div>
-      <button class="sbtn" id="btnAddGreet" style="margin-top:8px">＋ 添加一个问候</button>
-      <div class="hint">到点会自动发消息给你。需要允许通知和后台运行权限。</div>
+      <button class="sbtn" id="btnAddGreet" style="margin-top:8px" data-i18n="ps.addGreet">＋ 添加一个问候</button>
+      <div class="hint" data-i18n="ps.scheduleHint">到点会自动发消息给你。需要允许通知和后台运行权限。</div>
     </div>
 
     <div class="sblock">
-      <h4>对话记录</h4>
-      <button class="sbtn" id="btnExport">导出对话（复制到剪贴板）</button>
-      <button class="sbtn danger" id="btnClear">清除聊天记录</button>
+      <h4 data-i18n="ps.history">对话记录</h4>
+      <button class="sbtn" id="btnExport" data-i18n="ps.export">导出对话（复制到剪贴板）</button>
+      <button class="sbtn danger" id="btnClear" data-i18n="ps.clear">清除聊天记录</button>
     </div>
 
     <div class="sblock">
-      <h4>删除</h4>
-      <button class="sbtn danger" id="btnDelete">删除这个人物</button>
-      <div class="hint">连同人设、头像、全部对话一起删除，不可恢复。</div>
+      <h4 data-i18n="ps.danger">删除</h4>
+      <button class="sbtn danger" id="btnDelete" data-i18n="ps.delete">删除这个人物</button>
+      <div class="hint" data-i18n="ps.deleteHint">连同人设、头像、全部对话一起删除，不可恢复。</div>
     </div>
   </div>
 </div>
@@ -1285,17 +1381,17 @@ header .bk:active{color:var(--accent2)}
 <div class="sheet" id="appearance">
   <div class="sheetHd">
     <button class="xbtn backBtn" id="btnAppBack">‹</button>
-    <h3>主题风格</h3>
+    <h3 data-i18n="ap.title">主题风格</h3>
     <div style="width:36px"></div>
   </div>
   <div class="sheetBd">
-    <div class="hint" style="margin:0 0 16px">
+    <div class="hint" style="margin:0 0 16px" data-i18n="ap.hint">
       每套主题带一整套配色、字体、圆角与纹理，切换即时生效。
     </div>
     <div id="themeGrid" class="themeGrid"></div>
     <div class="hint" style="margin-top:18px">
-      当前：<b id="curThemeName" style="color:var(--accent2)">赤潮</b>。
-      这个选择会记在手机上，不影响任何人设与对话。
+      <span data-i18n="ap.current">当前：</span><b id="curThemeName" style="color:var(--accent2)">赤潮</b>。
+      <span data-i18n="ap.note">这个选择会记在手机上，不影响任何人设与对话。</span>
     </div>
   </div>
 </div>
@@ -1304,12 +1400,12 @@ header .bk:active{color:var(--accent2)}
 <div class="sheet maskSheet" id="quitMask">
   <div class="mbox" style="max-width:340px">
     <div class="mbd" style="padding-top:22px">
-      <h3 style="margin:0 0 10px;font-size:19px;font-weight:900;letter-spacing:-.4px;color:var(--fg)">放弃本次创建？</h3>
-      <p style="margin:0">将会丢失本次创建的全部进度，包括已填写的名字、描述和人设内容。</p>
+      <h3 data-i18n="quit.title" style="margin:0 0 10px;font-size:19px;font-weight:900;letter-spacing:-.4px;color:var(--fg)">放弃本次创建？</h3>
+      <p style="margin:0" data-i18n="quit.body">将会丢失本次创建的全部进度，包括已填写的名字、描述和人设内容。</p>
     </div>
     <div class="mft">
-      <button class="sbtn" id="quitCancel">继续编辑</button>
-      <button class="sbtn danger" id="quitOk">放弃并退出</button>
+      <button class="sbtn" id="quitCancel" data-i18n="quit.cancel">继续编辑</button>
+      <button class="sbtn danger" id="quitOk" data-i18n="quit.ok">放弃并退出</button>
     </div>
   </div>
 </div>
@@ -1317,46 +1413,46 @@ header .bk:active{color:var(--accent2)}
 <!-- ══════ 关于 ══════ -->
 <div class="sheet maskSheet" id="aboutModal">
   <div class="mbox">
-    <div class="mhd"><h3>关于 OpenCompanion</h3><button class="xbtn" id="aboutClose">✕</button></div>
+    <div class="mhd"><h3 data-i18n="ab.title">关于 OpenCompanion</h3><button class="xbtn" id="aboutClose">✕</button></div>
     <div class="mbd">
       <div style="text-align:center;margin-bottom:16px">
         <img src="brand/icon-96.png" alt="" style="width:64px;height:64px;image-rendering:pixelated">
       </div>
-      <p><strong>OpenCompanion</strong> 是一个可以完全自己定义的 AI 伴侣。
+      <p data-i18n-html="ab.desc"><strong>OpenCompanion</strong> 是一个可以完全自己定义的 AI 伴侣。
          填上你自己的 API，用一句话描述想要的角色，它会帮你把设定打磨成完整人设，
          然后就可以聊天了。所有数据都存在你自己的手机上，没有云端账号。</p>
-      <h4>开发者</h4>
+      <h4 data-i18n="ab.dev">开发者</h4>
       <p><a href="#" id="btnGithub"
             style="color:var(--accent);text-decoration:underline">CollinsLiu</a>
          <br><span style="font-size:11.5px;color:var(--dim)">Benzene AI Studio · Eight Pixel</span></p>
-      <h4>B 站主页</h4>
+      <h4 data-i18n="ab.bili">B 站主页</h4>
       <p><a href="#" id="btnBili"
             style="color:var(--accent);text-decoration:underline">山涧时鸣</a></p>
 
-      <h4>反馈</h4>
-      <p>遇到问题、有建议，都欢迎来信：<br>
+      <h4 data-i18n="ab.feedback">反馈</h4>
+      <p><span data-i18n="ab.fbLine">遇到问题、有建议，都欢迎来信：</span><br>
          <a href="mailto:collinsliu9@gmail.com" style="color:var(--accent)">collinsliu9@gmail.com</a></p>
-      <h4>版本</h4>
+      <h4 data-i18n="ab.version">版本</h4>
       <p><code id="verText">v0.1.1</code>
-         <span id="updateBadge" style="display:none;margin-left:8px;padding:2px 8px;
+         <span id="updateBadge" data-i18n="ab.newVer" style="display:none;margin-left:8px;padding:2px 8px;
                border-radius:var(--r);background:rgba(196,29,59,.18);color:#ff8095;font-size:11.5px;
                font-weight:600">有新版本</span></p>
       <div id="updateArea" style="margin-top:8px"></div>
       <label style="display:flex;align-items:center;gap:10px;margin-top:12px;cursor:pointer">
         <input type="checkbox" id="autoUpdate" checked
                style="width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)">
-        <span style="font-size:13.5px;color:var(--fg)">检查更新</span>
+        <span style="font-size:13.5px;color:var(--fg)" data-i18n="ab.check">检查更新</span>
       </label>
-      <div class="hint" id="updateHint">
+      <div class="hint" id="updateHint" data-i18n="ab.checkHint">
         开启后，启动时会向 GitHub 查询是否有新版本。这是本应用唯一会主动连接的外部地址，
         只读取公开的版本信息，不上传任何数据。
       </div>
-      <button class="sbtn" id="btnCheckUpdate" style="margin-top:10px">立即检查</button>
+      <button class="sbtn" id="btnCheckUpdate" style="margin-top:10px" data-i18n="ab.checkNow">立即检查</button>
 
-      <h4>法律条款</h4>
-      <p><a href="#" id="btnTerms"
+      <h4 data-i18n="ab.legal">法律条款</h4>
+      <p><a href="#" id="btnTerms" data-i18n="ab.terms"
             style="color:var(--accent);text-decoration:underline">《用户协议与隐私政策》</a>
-         <span style="font-size:11.5px;color:var(--dim)">（点击查看全文）</span></p>
+         <span style="font-size:11.5px;color:var(--dim)" data-i18n="ab.termsTap">（点击查看全文）</span></p>
     </div>
   </div>
 </div>
@@ -1366,14 +1462,14 @@ header .bk:active{color:var(--accent2)}
   <div class="mbox" style="height:92vh">
     <div class="mhd">
       <div>
-        <h3 style="margin:0">用户协议与隐私政策</h3>
-        <div style="font-size:11px;color:var(--dim);margin-top:2px">版本 v1.0 · 生效日期 2026-11-17</div>
+        <h3 style="margin:0" data-i18n="terms.title">用户协议与隐私政策</h3>
+        <div style="font-size:11px;color:var(--dim);margin-top:2px" data-i18n="consent.version">版本 v1.2 · 生效日期 2026 年 12 月 10 日</div>
       </div>
       <button class="xbtn" id="termsClose">✕</button>
     </div>
     <div class="mbd" id="termsBody" style="flex:1"></div>
     <div class="mft" style="justify-content:center">
-      <button class="sbtn" id="termsBack" style="flex:1">关闭</button>
+      <button class="sbtn" id="termsBack" style="flex:1" data-i18n="common.close">关闭</button>
     </div>
   </div>
 </div>
@@ -1381,23 +1477,23 @@ header .bk:active{color:var(--accent2)}
 <!-- ══════ 注销 · 第一次确认 ══════ -->
 <div class="sheet maskSheet" id="logout1">
   <div class="mbox">
-    <div class="mhd"><h3>确认注销？</h3></div>
+    <div class="mhd"><h3 data-i18n="lo.title">确认注销？</h3></div>
     <div class="mbd">
       <p style="background:rgba(255,84,104,.1);color:var(--err);padding:11px 13px;border-radius:var(--r);margin:0;
-                font-size:13px">注销将<strong>永久删除本机的全部内容</strong>，包括：</p>
+                font-size:13px" data-i18n-html="lo.warn">注销将永久删除本机的全部内容，包括：</p>
       <ul style="margin:12px 0 0;padding-left:20px;color:var(--dim);font-size:13.5px;line-height:2">
-        <li>API 配置与密钥</li>
-        <li>所有伴侣的人设</li>
-        <li>所有上传的头像</li>
-        <li>全部聊天记录</li>
-        <li>定时问候设置</li>
+        <li data-i18n="lo.i1">API 配置与密钥</li>
+        <li data-i18n="lo.i2">所有伴侣的人设</li>
+        <li data-i18n="lo.i3">所有上传的头像</li>
+        <li data-i18n="lo.i4">全部聊天记录</li>
+        <li data-i18n="lo.i5">定时问候设置</li>
       </ul>
-      <p style="margin-top:14px;color:#d93025;font-size:13px">
-        此操作<strong>不可撤销</strong>，也无法恢复。</p>
+      <p style="margin-top:14px;color:#d93025;font-size:13px" data-i18n="lo.warn2">
+        此操作不可撤销，也无法恢复。</p>
     </div>
     <div class="mft">
-      <button class="sbtn" id="logout1Cancel">取消</button>
-      <button class="sbtn danger" id="logout1Ok">确认注销</button>
+      <button class="sbtn" id="logout1Cancel" data-i18n="lo.cancel">取消</button>
+      <button class="sbtn danger" id="logout1Ok" data-i18n="lo.confirm">确认注销</button>
     </div>
   </div>
 </div>
@@ -1405,20 +1501,20 @@ header .bk:active{color:var(--accent2)}
 <!-- ══════ 注销 · 第二次确认 ══════ -->
 <div class="sheet maskSheet" id="logout2">
   <div class="mbox">
-    <div class="mhd"><h3>最后确认</h3></div>
+    <div class="mhd"><h3 data-i18n="lo2.title">最后确认</h3></div>
     <div class="mbd">
-      <p style="font-size:13.5px;color:var(--dim);line-height:1.8">请输入下面这句话以确认注销：</p>
+      <p style="font-size:13.5px;color:var(--dim);line-height:1.8" data-i18n="lo2.body">请输入下面这句话以确认注销：</p>
       <p style="margin:10px 0;padding:11px 13px;background:var(--card2);border-radius:var(--r);
-                font-size:13px;color:var(--fg);user-select:all">
+                font-size:13px;color:var(--fg);user-select:all" data-i18n="lo2.phrase">
         我已确认我要注销我的OpenCompanion账号</p>
-      <input id="logoutInput" placeholder="在此输入上面这句话"
+      <input id="logoutInput" data-i18n-ph="lo2.ph" placeholder="在此输入上面这句话"
              style="width:100%;padding:12px;border-radius:var(--r);border:var(--bd) solid var(--line);
                     background:var(--card2);color:var(--fg);font:inherit;outline:none">
-      <div class="hint" id="logoutHint" style="color:#d93025;display:none">文字不一致，请重新输入</div>
+      <div class="hint" id="logoutHint" data-i18n="lo2.err" style="color:#d93025;display:none">文字不一致，请重新输入</div>
     </div>
     <div class="mft">
-      <button class="sbtn" id="logout2Cancel">取消</button>
-      <button class="sbtn danger" id="logout2Ok">确认注销</button>
+      <button class="sbtn" id="logout2Cancel" data-i18n="lo.cancel">取消</button>
+      <button class="sbtn danger" id="logout2Ok" data-i18n="lo.confirm">确认注销</button>
     </div>
   </div>
 </div>
@@ -1427,52 +1523,50 @@ header .bk:active{color:var(--accent2)}
 <div class="sheet maskSheet" id="greetDialog">
   <div class="box">
     <div class="ph2">
-      <h3 id="greetTitle">添加问候</h3>
-      <button class="xbtn" id="greetClose" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h3 id="greetTitle" data-i18n="gr.addTitle">添加问候</h3>
+      <button class="xbtn" id="greetClose" data-i18n-aria="common.close" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="body">
-      <label>时间</label>
+      <label data-i18n="gr.time">时间</label>
       <input type="time" id="greetTime" value="08:00">
 
-      <label style="margin-top:14px">问候内容</label>
-      <textarea id="greetText" rows="3"
+      <label style="margin-top:14px" data-i18n="gr.content">问候内容</label>
+      <textarea id="greetText" rows="3" data-i18n-ph="gr.contentPh"
         placeholder="例如：提醒我喝水 / 问我今天有没有好好吃饭 / 催我早点睡"></textarea>
-      <div class="hint">写一句你想让它做的事。开启下方开关后，会由 AI 用人设的语气重新组织这句话；关闭则原样弹出你写的文字。</div>
+      <div class="hint" data-i18n="gr.hint">写一句你想让它做的事。开启下方开关后，会由 AI 用人设的语气重新组织这句话；关闭则原样弹出你写的文字。</div>
 
       <label style="display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer">
         <input type="checkbox" id="greetUseAI" checked
                style="width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)">
-        <span style="font-size:14px;color:var(--fg)">到点时用 AI 生成内容</span>
+        <span style="font-size:14px;color:var(--fg)" data-i18n="gr.useAI">到点时用 AI 生成内容</span>
       </label>
-      <div class="hint" id="aiHint">开启后，闹钟响时会把你的人设与这句话发给 AI 服务生成回复。
+      <div class="hint" id="aiHint" data-i18n="gr.aiHint">开启后，闹钟响时会把你的人设与这句话发给 AI 服务生成回复。
         若无网络或接口出错，将改为直接弹出上面写的文字。</div>
       <!-- 首次开启需单独确认：这一条会额外把角色设定发出去，
            不能只靠协议里的总括同意 -->
       <div id="aiGreetNotice" style="display:none;margin-top:10px;padding:12px 13px;
            border:var(--bd) solid color-mix(in srgb, var(--accent) 40%, transparent);
            border-radius:var(--r);background:color-mix(in srgb, var(--accent) 6%, transparent)">
-        <div style="font-size:12.5px;line-height:1.65;color:var(--dim)">
-          <strong style="color:var(--fg)">开启前请确认</strong>：到点时，这个角色的
-          <strong style="color:var(--fg)">完整人设</strong>和这条问候的主题会被发送到
-          你配置的 AI 服务商。这与你平时发消息时的传输是<strong style="color:var(--fg)">独立</strong>的，
-          需要你单独同意。
+        <div style="font-size:12.5px;line-height:1.65;color:var(--dim)" data-i18n="gr.aiNotice">
+          开启前请确认：到点时，这个角色的完整人设和这条问候的主题会被发送到你配置的 AI 服务商。
+          这与你平时发消息时的传输是独立的，需要你单独同意。
         </div>
-        <button class="ghost" id="btnAiGreetOk"
+        <button class="ghost" id="btnAiGreetOk" data-i18n="gr.aiOk"
                 style="margin-top:10px;font-size:13px;height:38px">我知道，开启</button>
       </div>
 
-      <label style="margin-top:14px">快捷选择</label>
+      <label style="margin-top:14px" data-i18n="gr.quick">快捷选择</label>
       <div class="chips">
-        <span class="chip" data-t="早上好，用你的方式跟我打招呼">早安</span>
-        <span class="chip" data-t="提醒我该吃午饭了">午饭</span>
-        <span class="chip" data-t="问我今天过得怎么样">下班</span>
-        <span class="chip" data-t="催我早点睡觉，别熬夜">晚安</span>
-        <span class="chip" data-t="提醒我喝水">喝水</span>
+        <span class="chip" data-chip="gr.c1" data-i18n="gr.c1">早安</span>
+        <span class="chip" data-chip="gr.c2" data-i18n="gr.c2">午饭</span>
+        <span class="chip" data-chip="gr.c3" data-i18n="gr.c3">下班</span>
+        <span class="chip" data-chip="gr.c4" data-i18n="gr.c4">晚安</span>
+        <span class="chip" data-chip="gr.c5" data-i18n="gr.c5">喝水</span>
       </div>
     </div>
     <div class="ft">
-      <button class="sbtn primary" id="greetSave">保存</button>
-      <button class="sbtn" id="greetCancel">取消</button>
+      <button class="sbtn primary" id="greetSave" data-i18n="gr.save">保存</button>
+      <button class="sbtn" id="greetCancel" data-i18n="gr.cancel">取消</button>
     </div>
   </div>
 </div>
@@ -1480,6 +1574,849 @@ header .bk:active{color:var(--accent2)}
 <!-- ══════ 人物列表抽屉 ══════ -->
 
 <script>
+
+/* ══════ i18n 字典 ══════ */
+const I18N = {
+  zh: {
+    "common.cancel": "取消",
+    "common.close": "关闭",
+    "qs.skip": "跳过",
+    "qs.next": "下一步",
+    "qs.start": "开始使用",
+    "qs.step": "{i} / {n}",
+    "qs.1t": "欢迎使用 OpenCompanion",
+    "qs.1b": "这里可以创建属于你的 AI 伴侣：给它名字、性格、说话方式，然后像聊天一样对话。",
+    "qs.2t": "它不自带 AI",
+    "qs.2b": "本软件只是一个界面。真正的对话能力来自你自己的 AI 服务，所以需要填一个 API 地址和密钥，费用由服务商收取。",
+    "qs.3t": "数据在你手里",
+    "qs.3b": "人设、头像、聊天记录只存在这台手机上，没有云端账号。但你的对话内容会发送给你选择的 AI 服务商 —— 下一步会详细说明。",
+    "qs.4t": "三个步骤就能开始",
+    "qs.4b": "填接口信息 → 描述你想要的角色 → AI 帮你写成完整人设。之后随时能改。",
+    "consent.title": "用户协议与隐私政策",
+    "consent.version": "版本 v1.2 · 生效日期 2026 年 12 月 10 日",
+    "consent.check": "我已阅读并同意《用户协议与隐私政策》的全部条款，并已理解人设与对话内容将发送至我选择的第三方 AI 服务",
+    "consent.agree": "我已阅读并同意",
+    "consent.decline": "不同意，退出",
+    "consent.warn": "请先勾选上方选项，才能继续。",
+    "bye.title": "已停止使用",
+    "bye.desc": "您未同意《用户协议与隐私政策》，本软件无法继续使用。",
+    "bye.again": "重新阅读协议",
+    "w1.title": "连接 AI",
+    "w1.sub": "本软件不自带 AI 能力，需填写你自己的接口信息",
+    "w1.baseUrl": "接口地址（base_url）",
+    "w1.baseUrlPh": "https://你的服务商域名/v1",
+    "w1.apiKey": "API Key",
+    "w1.apiKeyPh": "粘贴你的 API Key",
+    "w1.apiKeySaved": "已保存，留空不修改",
+    "w1.model": "模型名",
+    "w1.modelPh": "你的服务商提供的模型名",
+    "w1.test": "测试连接",
+    "w1.testing": "测试中…",
+    "w1.next": "下一步",
+    "w1.errFill": "三项都填完整才能测试",
+    "w1.errNeed": "接口地址和模型名要填",
+    "w1.errKey": "请填 API Key",
+    "w1.ok": "连接成功：",
+    "notice.title": "开始前，请先了解",
+    "notice.sub": "这一步会决定你的数据发往哪里",
+    "notice.lead": "<strong>对话不是发生在这台手机上，而是发生在你选择的 AI 服务商那里。</strong>",
+    "notice.h1": "会发送什么",
+    "notice.p1": "每次发送消息时，本软件会把你写的<strong>角色人设、完整对话历史、这次输入的内容</strong>一起发送到你刚填写的接口地址。创建角色时，你填的名字和描述也会发过去。",
+    "notice.p1b": "<strong>不会发送</strong>：设备信息、位置、通讯录、相册、已安装应用清单。头像只存本地。",
+    "notice.h2": "发给谁",
+    "notice.p2": "接收方就是你上面填的接口地址对应的公司。本软件不知道它在哪、怎么处理数据——<strong>这取决于你填了谁</strong>。请确认你信任这家服务商。",
+    "notice.h3": "如果是境外服务",
+    "notice.p3": "若你填的是境外服务商（如 OpenAI、Anthropic、Google），你的人设和对话内容<strong>将传输到中国大陆境外</strong>。建议先查阅该服务商的隐私政策与数据存储地区。",
+    "notice.h4": "给你的建议",
+    "notice.p4": "不要在对话里透露身份证号、银行卡号、病历、精确住址等敏感信息。",
+    "notice.tail": "本软件自身不保存也不经手你的任何对话内容，全部数据只存在这台手机上。协议全文见「设置 → 我 → 关于」。",
+    "notice.check": "我已了解我的对话内容会被发送至我选择的第三方服务",
+    "notice.back": "返回修改",
+    "notice.ok": "继续",
+    "w2.title": "它是个什么样的人",
+    "w2.sub": "用大白话写，AI 会帮你写成完整人设",
+    "w2.name": "名字",
+    "w2.namePh": "给它起个名字",
+    "w2.brief": "一句话描述",
+    "w2.briefPh": "嘴硬心软的女大学生，会吐槽我但很关心我",
+    "w2.refine": "让 AI 写完整人设",
+    "w2.working": "AI 正在写…可能需要 1-2 分钟",
+    "w2.cancel": "取消，返回",
+    "w2.quit": "退出创建",
+    "w2.errName": "给角色起个名字",
+    "w2.errBrief": "写一句描述吧",
+    "w2.done": "已生成，可以直接修改",
+    "w3.title": "完整人设",
+    "w3.sub": "不满意直接改",
+    "w3.avatar": "头像",
+    "w3.save": "完成",
+    "w3.again": "重新生成",
+    "w3.errName": "缺名字",
+    "w3.errBig": "图片太大（超过 3MB），换一张小点的",
+    "w3.quit": "退出创建",
+    "list.title": "聊天",
+    "list.new": "新建伴侣",
+    "list.empty": "还没有伴侣",
+    "list.emptyHint": "点右上角的 + 新建一个，用一句话描述你想要的角色就行",
+    "list.count": "{n} 条",
+    "list.you": "你：",
+    "list.noChat": "还没有聊过",
+    "chat.sub": "虚拟角色 · 回复由 AI 生成",
+    "chat.ph": "说点什么…",
+    "chat.send": "发送",
+    "chat.typing": "正在输入…",
+    "chat.back": "返回",
+    "chat.persona": "伴侣设定",
+    "chat.error": "出错了：",
+    "me.title": "我",
+    "me.appearance": "外观",
+    "me.theme": "主题风格",
+    "me.language": "语言",
+    "me.about": "关于 OpenCompanion",
+    "me.account": "账号",
+    "me.logout": "注销账号",
+    "me.logoutHint": "会删除本机全部数据，包括 API 配置、所有人设、头像与聊天记录。",
+    "ps.title": "伴侣设定",
+    "ps.persona": "人设",
+    "ps.avatarHint": "更换头像，自动裁成正方形",
+    "ps.name": "名字",
+    "ps.namePh": "角色名字",
+    "ps.brief": "一句话简介",
+    "ps.briefPh": "当初的描述",
+    "ps.full": "完整人设",
+    "ps.save": "保存修改",
+    "ps.schedule": "定时问候",
+    "ps.addGreet": "＋ 添加一个问候",
+    "ps.scheduleHint": "到点会自动发消息给你。需要允许通知和后台运行权限。",
+    "ps.noSchedule": "还没有设置问候",
+    "ps.history": "对话记录",
+    "ps.export": "导出对话（复制到剪贴板）",
+    "ps.clear": "清除聊天记录",
+    "ps.danger": "删除",
+    "ps.delete": "删除这个人物",
+    "ps.deleteHint": "连同人设、头像、全部对话一起删除，不可恢复。",
+    "ap.title": "主题风格",
+    "ap.hint": "每套主题带一整套配色、字体、圆角与纹理，切换即时生效。",
+    "ap.current": "当前：",
+    "ap.note": "这个选择会记在手机上，不影响任何人设与对话。",
+    "quit.title": "放弃本次创建？",
+    "quit.body": "将会丢失本次创建的全部进度，包括已填写的名字、描述和人设内容。",
+    "quit.cancel": "继续编辑",
+    "quit.ok": "放弃并退出",
+    "ab.title": "关于 OpenCompanion",
+    "ab.desc": "<strong>OpenCompanion</strong> 是一个可以完全自己定义的 AI 伴侣。填上你自己的 API，用一句话描述想要的角色，它会帮你把设定打磨成完整人设，然后就可以聊天了。所有数据都存在你自己的手机上，没有云端账号。",
+    "ab.dev": "开发者",
+    "ab.bili": "B 站主页",
+    "ab.feedback": "反馈",
+    "ab.fbLine": "遇到问题、有建议，都欢迎来信：",
+    "ab.version": "版本",
+    "ab.newVer": "有新版本",
+    "ab.check": "检查更新",
+    "ab.checkHint": "开启后，启动时会向 GitHub 查询是否有新版本。这是本应用唯一会主动连接的外部地址，只读取公开的版本信息，不上传任何数据。",
+    "ab.checkNow": "立即检查",
+    "ab.checking": "正在检查…",
+    "ab.latest": "已是最新版本",
+    "ab.failed": "检查失败：",
+    "ab.netErr": "网络错误",
+    "ab.noRelease": "还没有发布版本",
+    "ab.notSupported": "当前环境不支持自动检查，",
+    "ab.foundNew": "发现新版本",
+    "ab.gotoDl": "去下载",
+    "ab.gotoRel": "查看更新",
+    "ab.legal": "法律条款",
+    "ab.terms": "《用户协议与隐私政策》",
+    "ab.termsTap": "（点击查看全文）",
+    "terms.title": "用户协议与隐私政策",
+    "lo.title": "确认注销？",
+    "lo.warn": "注销将<strong>永久删除本机的全部内容</strong>，包括：",
+    "lo.i1": "API 配置与密钥",
+    "lo.i2": "所有伴侣的人设",
+    "lo.i3": "所有上传的头像",
+    "lo.i4": "全部聊天记录",
+    "lo.i5": "定时问候设置",
+    "lo.warn2": "此操作不可撤销，也无法恢复。",
+    "lo.cancel": "取消",
+    "lo.confirm": "确认注销",
+    "lo2.title": "最后确认",
+    "lo2.body": "请输入下面这句话以确认注销：",
+    "lo2.phrase": "我已确认我要注销我的OpenCompanion账号",
+    "lo2.ph": "在此输入上面这句话",
+    "lo2.err": "文字不一致，请重新输入",
+    "lo2.doneTitle": "账号已注销",
+    "lo2.doneBody": "本机数据已全部删除",
+    "lo2.restart": "重新开始",
+    "gr.addTitle": "添加问候",
+    "gr.editTitle": "修改问候",
+    "gr.time": "时间",
+    "gr.content": "问候内容",
+    "gr.contentPh": "例如：提醒我喝水 / 问我今天有没有好好吃饭 / 催我早点睡",
+    "gr.hint": "写一句你想让它做的事。开启下方开关后，会由 AI 用人设的语气重新组织这句话；关闭则原样弹出你写的文字。",
+    "gr.useAI": "到点时用 AI 生成内容",
+    "gr.aiHint": "开启后，闹钟响时会把你的人设与这句话发给 AI 服务生成回复。若无网络或接口出错，将改为直接弹出上面写的文字。",
+    "gr.aiNotice": "开启前请确认：到点时，这个角色的完整人设和这条问候的主题会被发送到你配置的 AI 服务商。这与你平时发消息时的传输是独立的，需要你单独同意。",
+    "gr.aiOk": "我知道，开启",
+    "gr.quick": "快捷选择",
+    "gr.c1": "早安",
+    "gr.c1v": "早上好，用你的方式跟我打招呼",
+    "gr.c2": "午饭",
+    "gr.c2v": "提醒我该吃午饭了",
+    "gr.c3": "下班",
+    "gr.c3v": "问我今天过得怎么样",
+    "gr.c4": "晚安",
+    "gr.c4v": "催我早点睡觉，别熬夜",
+    "gr.c5": "喝水",
+    "gr.c5v": "提醒我喝水",
+    "gr.save": "保存",
+    "gr.cancel": "取消",
+    "gr.errTime": "请选择时间",
+    "gr.errText": "请填写问候内容",
+    "t.deleted": "已删除",
+    "t.saved": "已保存",
+    "t.nameEmpty": "名字不能为空",
+    "t.imgBig": "图片太大（超过 3MB）",
+    "t.avatarOk": "头像已更新",
+    "t.copied": "已复制到剪贴板",
+    "t.copyFail": "复制失败，请手动记录",
+    "t.cleared": "已清除",
+    "t.nameWrong": "名字不对，已取消",
+    "cf.clearChat": "清空和 {name} 的全部聊天记录？不能撤销，建议先导出。",
+    "cf.deleteTitle": "删除「{name}」会连同人设、头像、全部对话一起删除，无法恢复。\n\n确认请输入它的名字：",
+    "bubble.cleared": "记录已清空",
+    "exp.title": "# 与 {name} 的对话",
+    "exp.at": "导出于 {time}",
+    "exp.me": "我",
+    "thm.crimson": "赤潮",
+    "thm.bauhaus": "包豪斯",
+    "thm.constructivism": "构成主义",
+    "thm.dada": "达达",
+    "thm.pixel": "像素",
+    "thm.ink": "水墨",
+    "thm.glitch": "故障",
+    "thm.glass": "液体玻璃",
+    "thm.nordic": "北欧",
+    "thm.terminal": "终端",
+    "thm.memphis": "孟菲斯",
+    "thm.indigo": "靛蓝",
+    "thm.paper": "纸白",
+    "thm.moss": "苔绿",
+    "thm.amber": "琥珀",
+    "thm.graphite": "石墨",
+    "thm.sunset": "日落",
+    "prompt.arch": "你是一位角色设计专家。用户会给出一个角色名字和一句简短描述，\n请据此扩写成完整人设文档。\n\n必须包含：## 身份与背景 / ## 性格特质（每项配一句具体表现）/ ## 说话风格（含 3 句示例台词）\n/ ## 相处方式 / ## 边界与禁区。\n\n要求：\n- 角色名字必须使用用户给定的名字，不要自己另起；\n- 具体可执行，不要堆砌空泛形容词；\n- 直接输出文档本身，不要任何前言或解释；\n- 全程使用中文。",
+    "prompt.summary": "你是一个对话摘要助手。把下面的对话压缩成简洁的要点，",
+    "prompt.summaryKeep": "保留：双方的重要信息、约定、情绪变化、关系进展。",
+    "prompt.chatRules": "始终以角色身份说话，不要提及自己是 AI 模型。回答自然口语化，不用列表，不长篇大论。",
+    "prompt.summaryHead": "【此前对话的摘要】（用于延续记忆，不需要在回复里复述）",
+    "prompt.timeHead": "【当前时间】",
+    "prompt.timeNote": "你可以参考这个时间调整语气，但不要念时间数据。",
+    "prompt.archUser": "角色名字：{name}\n简短描述：{brief}",
+    "prompt.summaryTail": "用第三人称陈述，不超过 300 字。不要评论，只输出摘要。",
+    "prompt.roleHead": "你现在扮演「{name}」。人设如下，请完全按照它回应：",
+    "err.request": "请求失败({code})：",
+    "err.net": "网络错误：",
+    "w1.ping": "回复两个字：正常",
+    "prompt.roleOther": "对方",
+    "prompt.roleMe": "我",
+    "prompt.older": "（较早的对话）",
+    "ab.viewOnGithub": "到 GitHub 查看",
+    "chat.startTitle": "和 {name} 的对话开始了",
+    "chat.startHint": "说点什么吧，聊过的内容会记在手机上",
+    "ps.delShort": "删",
+    "nav.main": "主导航",
+    "nav.chat": "聊天",
+    "nav.me": "我",
+    "splash.skip": "点击跳过",
+  },
+  en: {
+    "common.cancel": "Cancel",
+    "common.close": "Close",
+    "qs.skip": "Skip",
+    "qs.next": "Next",
+    "qs.start": "Get started",
+    "qs.step": "{i} / {n}",
+    "qs.1t": "Welcome to OpenCompanion",
+    "qs.1b": "Create AI companions of your own: give them a name, a personality, a way of speaking — then just talk to them.",
+    "qs.2t": "It doesn’t include an AI",
+    "qs.2b": "This app is only an interface. The actual conversation comes from your own AI service, so you’ll enter an API address and key. The provider bills you directly.",
+    "qs.3t": "Your data stays with you",
+    "qs.3b": "Personas, avatars and chat history live only on this phone. There is no cloud account. Your messages are still sent to the AI provider you choose — the next step explains this.",
+    "qs.4t": "Three steps to start",
+    "qs.4b": "Enter your API details → describe the character you want → the AI turns it into a full persona. You can change everything later.",
+    "consent.title": "Terms of Service & Privacy Policy",
+    "consent.version": "Version 1.2 · Effective December 10, 2026",
+    "consent.check": "I have read and agree to the Terms of Service & Privacy Policy, and I understand that personas and messages are sent to the third-party AI service I choose.",
+    "consent.agree": "I agree",
+    "consent.decline": "Decline and exit",
+    "consent.warn": "Please tick the box above to continue.",
+    "bye.title": "Stopped",
+    "bye.desc": "You did not accept the Terms of Service & Privacy Policy, so the app cannot continue.",
+    "bye.again": "Read the terms again",
+    "w1.title": "Connect your AI",
+    "w1.sub": "This app has no built-in AI — enter your own API details",
+    "w1.baseUrl": "API address (base_url)",
+    "w1.baseUrlPh": "https://your-provider.com/v1",
+    "w1.apiKey": "API key",
+    "w1.apiKeyPh": "Paste your API key",
+    "w1.apiKeySaved": "Saved — leave blank to keep",
+    "w1.model": "Model name",
+    "w1.modelPh": "The model name from your provider",
+    "w1.test": "Test connection",
+    "w1.testing": "Testing…",
+    "w1.next": "Next",
+    "w1.errFill": "Fill in all three fields to test",
+    "w1.errNeed": "API address and model name are required",
+    "w1.errKey": "Please enter your API key",
+    "w1.ok": "Connected: ",
+    "notice.title": "Before you start",
+    "notice.sub": "This step decides where your data goes",
+    "notice.lead": "<strong>The conversation doesn’t happen on this phone — it happens on the AI provider you choose.</strong>",
+    "notice.h1": "What gets sent",
+    "notice.p1": "Each time you send a message, the app sends your character’s <strong>persona, the full chat history and your new message</strong> to the API address you just entered. When creating a character, the name and description you type are sent too.",
+    "notice.p1b": "<strong>Not sent</strong>: device identifiers, location, contacts, photos, or your list of installed apps. Avatars stay on your phone.",
+    "notice.h2": "Who receives it",
+    "notice.p2": "The recipient is whichever company owns the API address you entered. This app doesn’t know where they are or how they handle data — <strong>that depends on who you chose</strong>. Make sure you trust them.",
+    "notice.h3": "If the service is overseas",
+    "notice.p3": "If you enter an overseas provider (such as OpenAI, Anthropic or Google), your personas and messages <strong>will be transferred outside mainland China</strong>. Check that provider’s privacy policy and data-storage region first.",
+    "notice.h4": "A suggestion",
+    "notice.p4": "Don’t share ID numbers, bank cards, medical records or your exact address in the conversation.",
+    "notice.tail": "This app never stores or handles your messages itself — everything stays on this phone. The full terms are under Me → About.",
+    "notice.check": "I understand my messages are sent to the third-party service I choose",
+    "notice.back": "Go back",
+    "notice.ok": "Continue",
+    "w2.title": "Who is this character?",
+    "w2.sub": "Write it in plain words — the AI turns it into a full persona",
+    "w2.name": "Name",
+    "w2.namePh": "Give it a name",
+    "w2.brief": "One-line description",
+    "w2.briefPh": "A sharp-tongued but soft-hearted student who teases me but really cares",
+    "w2.refine": "Let the AI write the full persona",
+    "w2.working": "The AI is writing… this can take a minute or two",
+    "w2.cancel": "Cancel and go back",
+    "w2.quit": "Quit",
+    "w2.errName": "Please give the character a name",
+    "w2.errBrief": "Please add a short description",
+    "w2.done": "Generated — edit it as you like",
+    "w3.title": "Full persona",
+    "w3.sub": "Not happy? Edit it directly",
+    "w3.avatar": "Avatar",
+    "w3.save": "Done",
+    "w3.again": "Regenerate",
+    "w3.errName": "Missing a name",
+    "w3.errBig": "Image too large (over 3 MB) — try a smaller one",
+    "w3.quit": "Quit",
+    "list.title": "Chats",
+    "list.new": "New companion",
+    "list.empty": "No companions yet",
+    "list.emptyHint": "Tap + in the top right. One sentence about the character is enough.",
+    "list.count": "{n} msgs",
+    "list.you": "You: ",
+    "list.noChat": "No messages yet",
+    "chat.sub": "Virtual character · replies generated by AI",
+    "chat.ph": "Say something…",
+    "chat.send": "Send",
+    "chat.typing": "Typing…",
+    "chat.back": "Back",
+    "chat.persona": "Companion settings",
+    "chat.error": "Error: ",
+    "me.title": "Me",
+    "me.appearance": "Appearance",
+    "me.theme": "Theme",
+    "me.language": "Language",
+    "me.about": "About OpenCompanion",
+    "me.account": "Account",
+    "me.logout": "Delete all data",
+    "me.logoutHint": "Deletes everything on this phone: API settings, all personas, avatars and chat history.",
+    "ps.title": "Companion settings",
+    "ps.persona": "Persona",
+    "ps.avatarHint": "Change the avatar — cropped to a square automatically",
+    "ps.name": "Name",
+    "ps.namePh": "Character name",
+    "ps.brief": "Short description",
+    "ps.briefPh": "The original description",
+    "ps.full": "Full persona",
+    "ps.save": "Save changes",
+    "ps.schedule": "Scheduled greetings",
+    "ps.addGreet": "＋ Add a greeting",
+    "ps.scheduleHint": "Sends you a message at the set time. Needs notification and background permissions.",
+    "ps.noSchedule": "No greetings yet",
+    "ps.history": "Chat history",
+    "ps.export": "Export chat (copy to clipboard)",
+    "ps.clear": "Clear chat history",
+    "ps.danger": "Delete",
+    "ps.delete": "Delete this character",
+    "ps.deleteHint": "Removes the persona, avatar and all messages. This cannot be undone.",
+    "ap.title": "Theme",
+    "ap.hint": "Each theme carries its own palette, type, corners and texture. Switching takes effect instantly.",
+    "ap.current": "Current: ",
+    "ap.note": "This choice is saved on your phone and doesn’t affect any persona or chat.",
+    "quit.title": "Discard this creation?",
+    "quit.body": "You’ll lose everything you entered: name, description and persona.",
+    "quit.cancel": "Keep editing",
+    "quit.ok": "Discard",
+    "ab.title": "About OpenCompanion",
+    "ab.desc": "<strong>OpenCompanion</strong> is an AI companion you define entirely yourself. Enter your own API, describe the character you want in one sentence, and it turns that into a full persona you can chat with. Everything is stored on your phone — there is no cloud account.",
+    "ab.dev": "Developer",
+    "ab.bili": "Bilibili",
+    "ab.feedback": "Feedback",
+    "ab.fbLine": "Questions or suggestions? Email me:",
+    "ab.version": "Version",
+    "ab.newVer": "Update available",
+    "ab.check": "Check for updates",
+    "ab.checkHint": "When enabled, the app asks GitHub at startup whether a newer version exists. This is the only external address the app ever contacts; it reads public version info only and uploads nothing.",
+    "ab.checkNow": "Check now",
+    "ab.checking": "Checking…",
+    "ab.latest": "You’re up to date",
+    "ab.failed": "Check failed: ",
+    "ab.netErr": "Network error",
+    "ab.noRelease": "No releases yet",
+    "ab.notSupported": "Automatic checks aren’t available here. ",
+    "ab.foundNew": "New version found",
+    "ab.gotoDl": "Download",
+    "ab.gotoRel": "View release",
+    "ab.legal": "Legal",
+    "ab.terms": "Terms of Service & Privacy Policy",
+    "ab.termsTap": "(tap to read)",
+    "terms.title": "Terms of Service & Privacy Policy",
+    "lo.title": "Delete everything?",
+    "lo.warn": "<strong>Permanently deletes everything</strong> on this phone, including:",
+    "lo.i1": "API settings and key",
+    "lo.i2": "All companion personas",
+    "lo.i3": "All uploaded avatars",
+    "lo.i4": "All chat history",
+    "lo.i5": "Scheduled greetings",
+    "lo.warn2": "This cannot be undone or recovered.",
+    "lo.cancel": "Cancel",
+    "lo.confirm": "Delete everything",
+    "lo2.title": "Final confirmation",
+    "lo2.body": "Type the sentence below to confirm:",
+    "lo2.phrase": "I confirm I want to delete all my OpenCompanion data",
+    "lo2.ph": "Type the sentence here",
+    "lo2.err": "Doesn’t match — please retype",
+    "lo2.doneTitle": "All data deleted",
+    "lo2.doneBody": "Everything on this device has been erased",
+    "lo2.restart": "Start over",
+    "gr.addTitle": "Add a greeting",
+    "gr.editTitle": "Edit greeting",
+    "gr.time": "Time",
+    "gr.content": "Message",
+    "gr.contentPh": "e.g. remind me to drink water / ask if I ate properly / tell me to sleep earlier",
+    "gr.hint": "Write what you want it to do. With the switch on, the AI rewrites it in character; with it off, your exact words appear.",
+    "gr.useAI": "Generate with AI at that time",
+    "gr.aiHint": "When on, the persona and this line are sent to your AI service at that time. If the network or API fails, your written text appears instead.",
+    "gr.aiNotice": "Before enabling: at that time, this character’s full persona and this greeting’s topic are sent to your AI provider. This is separate from normal messaging and needs your explicit consent.",
+    "gr.aiOk": "I understand, enable",
+    "gr.quick": "Quick picks",
+    "gr.c1": "Morning",
+    "gr.c1v": "Good morning — say hi in your own way",
+    "gr.c2": "Lunch",
+    "gr.c2v": "Remind me it’s lunchtime",
+    "gr.c3": "Evening",
+    "gr.c3v": "Ask how my day went",
+    "gr.c4": "Goodnight",
+    "gr.c4v": "Tell me to sleep earlier, no all-nighters",
+    "gr.c5": "Water",
+    "gr.c5v": "Remind me to drink water",
+    "gr.save": "Save",
+    "gr.cancel": "Cancel",
+    "gr.errTime": "Please pick a time",
+    "gr.errText": "Please enter a message",
+    "t.deleted": "Deleted",
+    "t.saved": "Saved",
+    "t.nameEmpty": "Name can’t be empty",
+    "t.imgBig": "Image too large (over 3 MB)",
+    "t.avatarOk": "Avatar updated",
+    "t.copied": "Copied to clipboard",
+    "t.copyFail": "Copy failed — please note it down manually",
+    "t.cleared": "Cleared",
+    "t.nameWrong": "Name doesn’t match — cancelled",
+    "cf.clearChat": "Clear all messages with {name}? This can’t be undone — consider exporting first.",
+    "cf.deleteTitle": "Deleting “{name}” removes the persona, avatar and all messages. This cannot be undone.\n\nType the name to confirm:",
+    "bubble.cleared": "History cleared",
+    "exp.title": "# Chat with {name}",
+    "exp.at": "Exported {time}",
+    "exp.me": "Me",
+    "thm.crimson": "Crimson",
+    "thm.bauhaus": "Bauhaus",
+    "thm.constructivism": "Constructivism",
+    "thm.dada": "Dada",
+    "thm.pixel": "Pixel",
+    "thm.ink": "Ink Wash",
+    "thm.glitch": "Glitch",
+    "thm.glass": "Liquid Glass",
+    "thm.nordic": "Nordic",
+    "thm.terminal": "Terminal",
+    "thm.memphis": "Memphis",
+    "thm.indigo": "Indigo",
+    "thm.paper": "Paper",
+    "thm.moss": "Moss",
+    "thm.amber": "Amber",
+    "thm.graphite": "Graphite",
+    "thm.sunset": "Sunset",
+    "prompt.arch": "You are a character designer. The user gives you a name and a one-line\ndescription; expand it into a full persona document.\n\nIt must contain: ## Identity & background / ## Personality traits (each with a\nconcrete example of how it shows) / ## Way of speaking (with 3 sample lines)\n/ ## How they relate to the user / ## Boundaries.\n\nRules:\n- Use exactly the name the user gave; never invent a different one.\n- Be concrete and actionable; avoid empty adjectives.\n- Output the document itself — no preamble, no explanation.\n- Write everything in English.",
+    "prompt.summary": " You are a conversation summarizer. Compress the chat below into concise bullet points. ",
+    "prompt.summaryKeep": "Keep: key facts about both sides, promises, shifts in mood, how the relationship is progressing.",
+    "prompt.chatRules": "Always speak in character and never mention being an AI model. Keep it natural and conversational — no lists, no long speeches.",
+    "prompt.summaryHead": "[Summary of the earlier conversation] (for continuity only — don't repeat it in replies)",
+    "prompt.timeHead": "[Current time] ",
+    "prompt.timeNote": "You may let this influence your tone, but don't read the timestamp aloud.",
+    "prompt.archUser": "Character name: {name}\nShort description: {brief}",
+    "prompt.summaryTail": " Write in the third person, under 200 words. No commentary — output only the summary.",
+    "prompt.roleHead": "You are now playing “{name}”. Here is the persona — respond fully in character:",
+    "err.request": "Request failed ({code}): ",
+    "err.net": "Network error: ",
+    "w1.ping": "Reply with exactly two words: OK",
+    "prompt.roleOther": "Them",
+    "prompt.roleMe": "Me",
+    "prompt.older": "(earlier conversation)",
+    "ab.viewOnGithub": "View on GitHub",
+    "chat.startTitle": "You're now chatting with {name}",
+    "chat.startHint": "Say something — the conversation is saved on this phone",
+    "ps.delShort": "Del",
+    "nav.main": "Main navigation",
+    "nav.chat": "Chats",
+    "nav.me": "Me",
+    "splash.skip": "Tap to skip",
+  },
+  ja: {
+    "common.cancel": "キャンセル",
+    "common.close": "閉じる",
+    "qs.skip": "スキップ",
+    "qs.next": "次へ",
+    "qs.start": "はじめる",
+    "qs.step": "{i} / {n}",
+    "qs.1t": "OpenCompanion へようこそ",
+    "qs.1b": "あなただけの AI コンパニオンを作れます。名前、性格、話し方を決めて、あとは話しかけるだけ。",
+    "qs.2t": "AI は内蔵されていません",
+    "qs.2b": "このアプリはあくまで画面です。会話そのものは、あなたが契約している AI サービスが行います。API の URL とキーを入力してください。料金は各サービスに直接支払われます。",
+    "qs.3t": "データはあなたの手元に",
+    "qs.3b": "キャラ設定・アイコン・会話履歴はこの端末の中だけに保存されます。クラウドのアカウントはありません。ただし会話内容は、あなたが選んだ AI サービスに送信されます（次の画面で詳しく説明します）。",
+    "qs.4t": "3 ステップではじめられます",
+    "qs.4b": "API 情報を入力 → 欲しいキャラを一言で説明 → AI がしっかりした設定に仕上げます。あとからいつでも変更できます。",
+    "consent.title": "利用規約とプライバシーポリシー",
+    "consent.version": "バージョン 1.2 · 発効日 2026 年 12 月 10 日",
+    "consent.check": "利用規約とプライバシーポリシーを読み、同意します。キャラ設定と会話内容が、自分が選んだ第三者 AI サービスに送信されることを理解しました。",
+    "consent.agree": "同意します",
+    "consent.decline": "同意しない",
+    "consent.warn": "続けるには上のチェックを入れてください。",
+    "bye.title": "利用を中止しました",
+    "bye.desc": "利用規約とプライバシーポリシーに同意されなかったため、このアプリは続行できません。",
+    "bye.again": "規約をもう一度読む",
+    "w1.title": "AI に接続",
+    "w1.sub": "このアプリに AI は内蔵されていません。ご自身の API 情報を入力してください",
+    "w1.baseUrl": "API アドレス（base_url）",
+    "w1.baseUrlPh": "https://あなたのサービス/v1",
+    "w1.apiKey": "API キー",
+    "w1.apiKeyPh": "API キーを貼り付け",
+    "w1.apiKeySaved": "保存済み（空欄なら変更なし）",
+    "w1.model": "モデル名",
+    "w1.modelPh": "サービスが提供するモデル名",
+    "w1.test": "接続をテスト",
+    "w1.testing": "テスト中…",
+    "w1.next": "次へ",
+    "w1.errFill": "3 項目すべて入力してください",
+    "w1.errNeed": "API アドレスとモデル名は必須です",
+    "w1.errKey": "API キーを入力してください",
+    "w1.ok": "接続しました：",
+    "notice.title": "はじめる前に",
+    "notice.sub": "この設定で、データの送信先が決まります",
+    "notice.lead": "<strong>会話はこの端末の中ではなく、あなたが選んだ AI サービスの側で行われます。</strong>",
+    "notice.h1": "送信されるもの",
+    "notice.p1": "メッセージを送るたびに、<strong>キャラ設定・会話履歴全体・今回の入力内容</strong>が、入力した API アドレスへ送信されます。キャラ作成時には、入力した名前と説明も送信されます。",
+    "notice.p1b": "<strong>送信されないもの</strong>：端末情報、位置情報、連絡先、写真、インストール済みアプリの一覧。アイコンは端末内だけに保存されます。",
+    "notice.h2": "送信先",
+    "notice.p2": "送信先は、入力した API アドレスの運営会社です。その所在地やデータの扱いは、このアプリからは分かりません。<strong>選んだ相手しだいです</strong>。信頼できるかご確認ください。",
+    "notice.h3": "海外のサービスの場合",
+    "notice.p3": "海外のサービス（OpenAI、Anthropic、Google など）を入力した場合、キャラ設定と会話内容は<strong>中国大陸外へ送信されます</strong>。そのサービスのプライバシーポリシーとデータ保存地域を先にご確認ください。",
+    "notice.h4": "アドバイス",
+    "notice.p4": "会話の中で、身分証番号・銀行カード番号・病歴・正確な住所などの機微情報を入力しないでください。",
+    "notice.tail": "このアプリ自身が会話内容を保存したり中継したりすることはありません。データはすべてこの端末内にあります。規約の全文は「マイページ → このアプリについて」にあります。",
+    "notice.check": "会話内容が自分で選んだ第三者サービスへ送信されることを理解しました",
+    "notice.back": "戻って修正",
+    "notice.ok": "続ける",
+    "w2.title": "どんな人ですか",
+    "w2.sub": "普段の言葉で書けば、AI がしっかりした設定に仕上げます",
+    "w2.name": "名前",
+    "w2.namePh": "名前をつけてください",
+    "w2.brief": "ひとこと説明",
+    "w2.briefPh": "口は悪いが優しい大学生。文句を言いつつ本当は気にかけてくれる",
+    "w2.refine": "AI に設定を書かせる",
+    "w2.working": "AI が作成中…1〜2 分かかることがあります",
+    "w2.cancel": "キャンセルして戻る",
+    "w2.quit": "作成をやめる",
+    "w2.errName": "名前を入力してください",
+    "w2.errBrief": "ひとこと説明を入力してください",
+    "w2.done": "生成しました。そのまま編集できます",
+    "w3.title": "キャラ設定",
+    "w3.sub": "気に入らなければ直接編集",
+    "w3.avatar": "アイコン",
+    "w3.save": "完了",
+    "w3.again": "作り直す",
+    "w3.errName": "名前がありません",
+    "w3.errBig": "画像が大きすぎます（3MB 超）。小さい画像にしてください",
+    "w3.quit": "作成をやめる",
+    "list.title": "チャット",
+    "list.new": "新しいコンパニオン",
+    "list.empty": "まだコンパニオンがいません",
+    "list.emptyHint": "右上の + から作成できます。欲しいキャラをひとことで説明するだけ。",
+    "list.count": "{n} 件",
+    "list.you": "あなた：",
+    "list.noChat": "まだ会話がありません",
+    "chat.sub": "架空のキャラクター・返信は AI が生成",
+    "chat.ph": "メッセージを入力…",
+    "chat.send": "送信",
+    "chat.typing": "入力中…",
+    "chat.back": "戻る",
+    "chat.persona": "コンパニオン設定",
+    "chat.error": "エラー：",
+    "me.title": "マイページ",
+    "me.appearance": "外観",
+    "me.theme": "テーマ",
+    "me.language": "言語",
+    "me.about": "OpenCompanion について",
+    "me.account": "アカウント",
+    "me.logout": "アカウントを削除",
+    "me.logoutHint": "この端末のすべてのデータを削除します（API 設定、すべてのキャラ設定、アイコン、会話履歴）。",
+    "ps.title": "コンパニオン設定",
+    "ps.persona": "キャラ設定",
+    "ps.avatarHint": "アイコンを変更（自動で正方形に切り抜き）",
+    "ps.name": "名前",
+    "ps.namePh": "キャラの名前",
+    "ps.brief": "ひとこと紹介",
+    "ps.briefPh": "最初の説明",
+    "ps.full": "詳しいキャラ設定",
+    "ps.save": "変更を保存",
+    "ps.schedule": "定時メッセージ",
+    "ps.addGreet": "＋ メッセージを追加",
+    "ps.scheduleHint": "指定した時刻に自動でメッセージが届きます。通知とバックグラウンド実行の許可が必要です。",
+    "ps.noSchedule": "まだ設定されていません",
+    "ps.history": "会話履歴",
+    "ps.export": "会話を書き出す（クリップボードへコピー）",
+    "ps.clear": "会話履歴を消去",
+    "ps.danger": "削除",
+    "ps.delete": "このキャラを削除",
+    "ps.deleteHint": "キャラ設定・アイコン・会話すべてを削除します。元に戻せません。",
+    "ap.title": "テーマ",
+    "ap.hint": "各テーマは配色・書体・角丸・質感をまとめて持ち、切り替えるとすぐ反映されます。",
+    "ap.current": "現在：",
+    "ap.note": "この選択は端末に保存され、キャラ設定や会話には影響しません。",
+    "quit.title": "作成を中止しますか？",
+    "quit.body": "入力した名前・説明・キャラ設定はすべて失われます。",
+    "quit.cancel": "編集を続ける",
+    "quit.ok": "中止する",
+    "ab.title": "OpenCompanion について",
+    "ab.desc": "<strong>OpenCompanion</strong> は、すべて自分で決められる AI コンパニオンです。ご自身の API を入力し、欲しいキャラをひとことで説明すれば、しっかりした設定に仕上げてくれます。データはすべて端末内に保存され、クラウドのアカウントはありません。",
+    "ab.dev": "開発者",
+    "ab.bili": "Bilibili",
+    "ab.feedback": "フィードバック",
+    "ab.fbLine": "ご質問・ご提案はこちらまで：",
+    "ab.version": "バージョン",
+    "ab.newVer": "新しい版あり",
+    "ab.check": "アップデートを確認",
+    "ab.checkHint": "有効にすると、起動時に GitHub へ新しい版があるか問い合わせます。アプリが外部へ接続するのはここだけで、公開された版情報を読むのみ、データの送信は一切ありません。",
+    "ab.checkNow": "今すぐ確認",
+    "ab.checking": "確認中…",
+    "ab.latest": "最新版です",
+    "ab.failed": "確認に失敗：",
+    "ab.netErr": "ネットワークエラー",
+    "ab.noRelease": "リリースがありません",
+    "ab.notSupported": "この環境では自動確認を利用できません。",
+    "ab.foundNew": "新しい版があります",
+    "ab.gotoDl": "ダウンロード",
+    "ab.gotoRel": "リリースを見る",
+    "ab.legal": "法的情報",
+    "ab.terms": "利用規約とプライバシーポリシー",
+    "ab.termsTap": "（タップで全文）",
+    "terms.title": "利用規約とプライバシーポリシー",
+    "lo.title": "本当に削除しますか？",
+    "lo.warn": "<strong>この端末のすべてを完全に削除します</strong>：",
+    "lo.i1": "API 設定とキー",
+    "lo.i2": "すべてのキャラ設定",
+    "lo.i3": "アップロードしたアイコン",
+    "lo.i4": "すべての会話履歴",
+    "lo.i5": "定時メッセージの設定",
+    "lo.warn2": "この操作は取り消せず、復元もできません。",
+    "lo.cancel": "キャンセル",
+    "lo.confirm": "削除する",
+    "lo2.title": "最終確認",
+    "lo2.body": "確認のため、次の一文を入力してください：",
+    "lo2.phrase": "OpenCompanion のデータをすべて削除することに同意します",
+    "lo2.ph": "上の一文を入力",
+    "lo2.err": "一致しません。もう一度入力してください",
+    "lo2.doneTitle": "削除しました",
+    "lo2.doneBody": "この端末のデータをすべて削除しました",
+    "lo2.restart": "最初からやり直す",
+    "gr.addTitle": "メッセージを追加",
+    "gr.editTitle": "メッセージを編集",
+    "gr.time": "時刻",
+    "gr.content": "メッセージ内容",
+    "gr.contentPh": "例：水を飲むよう促す／ちゃんと食べたか聞く／早く寝るよう促す",
+    "gr.hint": "してほしいことを書いてください。下のスイッチを入れると AI がキャラの口調で書き直します。切ると入力した文がそのまま表示されます。",
+    "gr.useAI": "その時刻に AI で生成する",
+    "gr.aiHint": "オンにすると、その時刻にキャラ設定とこの一文を AI サービスへ送って返信を生成します。通信や API に失敗した場合は、入力した文がそのまま表示されます。",
+    "gr.aiNotice": "有効にする前にご確認ください。指定時刻に、このキャラの詳しい設定とメッセージの内容が、設定した AI サービスへ送信されます。通常のメッセージ送信とは別の扱いで、個別の同意が必要です。",
+    "gr.aiOk": "理解しました。有効にする",
+    "gr.quick": "クイック選択",
+    "gr.c1": "おはよう",
+    "gr.c1v": "おはよう。あなたらしく挨拶して",
+    "gr.c2": "ランチ",
+    "gr.c2v": "お昼ごはんの時間だと教えて",
+    "gr.c3": "退勤",
+    "gr.c3v": "今日はどうだったか聞いて",
+    "gr.c4": "おやすみ",
+    "gr.c4v": "早く寝るように促して。夜更かししないで",
+    "gr.c5": "水分",
+    "gr.c5v": "水を飲むよう促して",
+    "gr.save": "保存",
+    "gr.cancel": "キャンセル",
+    "gr.errTime": "時刻を選んでください",
+    "gr.errText": "メッセージを入力してください",
+    "t.deleted": "削除しました",
+    "t.saved": "保存しました",
+    "t.nameEmpty": "名前は必須です",
+    "t.imgBig": "画像が大きすぎます（3MB 超）",
+    "t.avatarOk": "アイコンを更新しました",
+    "t.copied": "クリップボードにコピーしました",
+    "t.copyFail": "コピーできませんでした。手動で控えてください",
+    "t.cleared": "消去しました",
+    "t.nameWrong": "名前が一致しません。中止しました",
+    "cf.clearChat": "{name} との会話履歴をすべて消去しますか？元に戻せません。先に書き出すことをおすすめします。",
+    "cf.deleteTitle": "「{name}」を削除すると、キャラ設定・アイコン・会話すべてが消えます。元に戻せません。\n\n確認のため名前を入力してください：",
+    "bubble.cleared": "履歴を消去しました",
+    "exp.title": "# {name} との会話",
+    "exp.at": "{time} に書き出し",
+    "exp.me": "あなた",
+    "thm.crimson": "クリムゾン",
+    "thm.bauhaus": "バウハウス",
+    "thm.constructivism": "構成主義",
+    "thm.dada": "ダダ",
+    "thm.pixel": "ピクセル",
+    "thm.ink": "水墨",
+    "thm.glitch": "グリッチ",
+    "thm.glass": "リキッドグラス",
+    "thm.nordic": "ノルディック",
+    "thm.terminal": "ターミナル",
+    "thm.memphis": "メンフィス",
+    "thm.indigo": "インディゴ",
+    "thm.paper": "ペーパー",
+    "thm.moss": "モス",
+    "thm.amber": "アンバー",
+    "thm.graphite": "グラファイト",
+    "thm.sunset": "サンセット",
+    "prompt.arch": "あなたはキャラクター設計の専門家です。ユーザーが名前とひとことの説明を\n渡すので、それを完全なキャラクター設定書に膨らませてください。\n\n必ず含める：## 身元と背景 / ## 性格（それぞれ具体的な表れ方を一言添える）/\n## 話し方（セリフ例を 3 つ） / ## ユーザーとの関わり方 / ## 境界線\n\n要件：\n- 名前はユーザーが指定したものをそのまま使う。別の名前を作らない。\n- 抽象的adjectiveを並べず、具体的で実行可能に書く。\n- 前置きや解説は不要。設定書そのものだけを出力する。\n- すべて日本語で書く。",
+    "prompt.summary": "あなたは会話の要約アシスタントです。以下の会話を簡潔な要点に圧縮してください。",
+    "prompt.summaryKeep": "残すもの：双方の重要な情報、約束、感情の変化、関係の進展。",
+    "prompt.chatRules": "常にキャラクターとして話し、AI モデルであることに触れない。自然な話し言葉で、箇条書きや長い演説はしない。",
+    "prompt.summaryHead": "【これまでの会話の要約】（記憶の継続用。返信で繰り返す必要はありません）",
+    "prompt.timeHead": "【現在時刻】",
+    "prompt.timeNote": "この時刻を口調の参考にしてよいが、時刻をそのまま読み上げないこと。",
+    "prompt.archUser": "キャラの名前：{name}\nひとこと説明：{brief}",
+    "prompt.summaryTail": "三人称で述べ、300 字以内にまとめてください。評論は不要、要約だけを出力してください。",
+    "prompt.roleHead": "あなたは「{name}」を演じます。以下の設定に完全に従って応答してください：",
+    "err.request": "リクエスト失敗（{code}）：",
+    "err.net": "ネットワークエラー：",
+    "w1.ping": "「正常」とだけ返信してください",
+    "prompt.roleOther": "相手",
+    "prompt.roleMe": "あなた",
+    "prompt.older": "（以前の会話）",
+    "ab.viewOnGithub": "GitHub で見る",
+    "chat.startTitle": "{name} との会話が始まりました",
+    "chat.startHint": "何か話しかけてみてください。会話はこの端末に保存されます",
+    "ps.delShort": "削",
+    "nav.main": "メインナビゲーション",
+    "nav.chat": "チャット",
+    "nav.me": "マイページ",
+    "splash.skip": "タップでスキップ",
+  },
+};
+
+const AGREE_HTML = {"zh": "<p><strong>请您务必审慎阅读、充分理解本协议各条款内容，特别是以加粗标注的免除或限制责任条款、以及数据向第三方传输的说明。</strong></p>\n\n<h3>一、协议的性质与接受</h3>\n<p>本协议是您与 OpenCompanion 开发者之间就使用本软件订立的具有法律约束力的协议。您勾选并点击「我已阅读并同意」，即表示已完整阅读并接受全部条款。<strong>如不同意，请点击「不同意，退出」并停止使用。</strong></p>\n\n<h3>二、本软件不提供人工智能能力</h3>\n<p><strong>本软件自身不提供任何人工智能推理能力。</strong>全部对话与内容生成均由您自行配置的第三方 AI 服务完成，费用与密钥安全由您承担。本软件不对第三方的可用性与输出准确性作任何保证。</p>\n\n<h3>三、数据会发送给谁</h3>\n<p>本软件采用「自带密钥」方式，<strong>实际接收方由您填写的接口地址决定</strong>，开发者无法预先穷尽所有可能。为便于您判断，我们说明如下：</p>\n<p><strong>可能的接收方类型</strong>：兼容 OpenAI 接口协议的大模型服务商，包括境内服务商（如深度求索、月之暗面、智谱、阿里云通义等）与境外服务商（如 OpenAI、Anthropic、Google 等），以及任何自建或代理的兼容接口。上述仅为说明，不构成推荐，也不表示开发者与之存在合作关系。</p>\n<p><strong>发送的数据范围</strong>：</p>\n<p>· <strong>AI 对话时</strong> —— 角色人设、完整对话历史、您本次输入的内容；<br>\n· <strong>生成人设时</strong> —— 您填写的名字、描述与补充要求；<br>\n· <strong>AI 生成问候时</strong> —— 该角色设定与该条问候主题。</p>\n<p><strong>不会发送</strong>：设备标识、位置、通讯录、相册、已安装应用列表。<strong>上传的头像只存在本机，不会发送给第三方。</strong></p>\n\n<h3>四、数据出境提示</h3>\n<p><strong>若您配置的第三方服务位于中国大陆境外，您的人设与对话内容将传输至境外。</strong>该传输由您发起并指向您选定的接收方。<strong>建议优先选择境内服务商</strong>，或事先确认境外服务商的数据存储地区与保护水平。请避免在对话中提供身份证号、银行账户、健康状况、精确住址等敏感个人信息。</p>\n\n<h3>五、需要单独同意的情形</h3>\n<p>以下事项会<strong>单独征得您的同意，不与本协议捆绑</strong>，您可以拒绝而不影响其他功能：</p>\n<p>· 首次配置 API 并开始对话前 —— 告知人设与对话将发送至您选择的第三方；<br>\n· 开启「AI 生成问候」时 —— 告知该角色设定与主题将在到点时发送至第三方；<br>\n· 未来若引入定位、相册等新权限 —— 该权限的用途与范围。</p>\n\n<h3>六、AI 生成内容标识</h3>\n<p><strong>AI 对话的另一方并非真实人类。</strong>对话界面会持续显示「AI 生成」说明，并对 AI 回复与您输入的内容作视觉区分。<strong>您不得恶意删除、篡改或隐匿该标识</strong>，也不得使他人误认为 AI 内容出自真实人类。</p>\n<p>AI 内容可能存在错误、偏差或过时之处，不应作为医疗、法律、金融等专业决策依据。如感到心理不适，请及时寻求专业帮助。</p>\n\n<h3>七、数据如何存储与保护</h3>\n<p><strong>本软件采用本地存储架构</strong>，开发者不设账号系统，不收集手机号、邮箱、身份证件，不进行跨站追踪，不出售不出租您的任何个人信息。</p>\n<p><strong>安全措施</strong>：API 密钥加密存储于应用私有目录、数据存于应用沙盒（其他应用无法读取）、默认不参与云备份、仅在您开启定时通知时申请通知权限。</p>\n<p><strong>安全边界</strong>：上述措施无法抵御设备已被解锁、已被植入恶意软件或系统本身被攻破的情形。这类风险不在开发者控制范围内。</p>\n\n<h3>八、您的权利</h3>\n<p>您可以随时在本机直接行使以下权利，无需向开发者申请：<strong>查阅</strong>全部人设与对话；<strong>更正</strong>人设与头像；<strong>删除</strong>单个角色；<strong>清空全部数据</strong>（设置 → 我 → 注销账号）；<strong>撤回同意</strong>（关闭 AI 生成问候等需传输的功能）。</p>\n<p>由于开发者不持有您的任何数据，因此不存在需要向开发者提交的查阅或删除申请。</p>\n\n<h3>九、您的责任</h3>\n<p>您对所创建的人设、上传的头像与输入的内容负全部责任，承诺不制作、传播违法违规内容，不擅自使用他人姓名与肖像，不以真实人物创建角色而未取得授权。因违反上述承诺产生的法律责任由您承担。</p>\n\n<h3>十、未成年人保护</h3>\n<p><strong>若您未满 14 周岁，须由监护人代为阅读本协议并同意后方可使用</strong>；已满 14 周岁未满 18 周岁的，应在监护人指导下使用。</p>\n<p>本软件不主动收集儿童个人信息。若您自行输入姓名、学校、住址等信息，该信息存于本机并可能随对话发送至第三方。监护人应指导儿童勿在对话中透露身份信息，并可随时清空全部数据。</p>\n\n<h3>十一、通知与权限</h3>\n<p>定时通知为<strong>本地通知</strong>。固定文本模式完全离线；AI 生成模式需在每条问候中手动开启，到点才会将角色设定与主题发送至第三方。<strong>本版本不收集任何位置信息，也不使用任何第三方推送服务。</strong></p>\n\n<h3>十二、责任限制</h3>\n<p>本软件按「现状」提供，不保证不中断、无差错。在法律允许的最大范围内，对间接损失、数据丢失等不承担责任，赔偿总额以您实际支付的费用为限（本软件免费）。</p>\n<p><strong>但以下情形不受此限制</strong>：开发者的故意或重大过失、造成人身损害、违反数据保护义务导致您的个人信息被泄露或篡改、以及法律明确禁止排除责任的情形。<strong>本协议任何内容均不构成对您依法享有的消费者权益与个人信息权益的排除或限制。</strong></p>\n\n<h3>十三、其他</h3>\n<p>源代码以 MIT 许可证开源。本协议适用中华人民共和国法律，争议由被告住所地法院管辖。本协议提供中文、英文、日文三个语言版本，内容一致；如各版本之间出现歧义或冲突，以中文版本为准。条款部分无效不影响其余条款效力。</p>\n\n<p style=\"margin-top:18px\"><strong>点击前请确认</strong>：（一）已完整阅读并理解上述全部条款；（二）已理解需自行向第三方 AI 服务付费；（三）已理解人设与对话会发送至您选择的第三方，若为境外服务商则构成数据出境；（四）同意自行承担创建角色与输入内容的法律责任；（五）具备完全民事行为能力，或已在监护人同意下使用。</p>", "en": "<p><strong>Please read these terms carefully and make sure you understand them — especially the clauses marked in bold that limit liability, and the explanation of how your data is sent to third parties.</strong></p>\n\n<h3>1. What this agreement is</h3>\n<p>This agreement is a legally binding contract between you and the developers of OpenCompanion regarding your use of this app. By ticking the box and tapping “I agree”, you confirm that you have read and accept all of these terms. <strong>If you do not agree, tap “Decline and exit” and stop using the app.</strong></p>\n\n<h3>2. This app does not provide an AI</h3>\n<p><strong>OpenCompanion has no AI inference capability of its own.</strong> All conversations and generated content are produced by a third-party AI service that you configure yourself; you bear the cost and the responsibility for keeping your key safe. This app makes no guarantee about that service's availability or the accuracy of its output.</p>\n\n<h3>3. Where your data goes</h3>\n<p>OpenCompanion uses a “bring your own key” model, which means <strong>the actual recipient is determined by the API address you enter</strong>; the developer cannot list every possible destination in advance. So that you can judge, we explain the following:</p>\n<p><strong>Possible types of recipient</strong>: large-language-model providers compatible with the OpenAI API protocol, including providers inside mainland China (such as DeepSeek, Moonshot, Zhipu, Alibaba Cloud Qwen) and outside it (such as OpenAI, Anthropic, Google), as well as any self-hosted or proxied compatible endpoint. These examples are for illustration only — they are not recommendations, and they do not indicate any partnership with the developer.</p>\n<p><strong>What is sent</strong>:</p>\n<p>· <strong>When chatting</strong> — the character's persona, the full chat history, and the message you just typed;<br>\n· <strong>When generating a persona</strong> — the name, description and extra instructions you entered;<br>\n· <strong>When an AI greeting fires</strong> — that character's persona and the topic of that greeting.</p>\n<p><strong>Not sent</strong>: device identifiers, location, contacts, photos, or your list of installed apps. <strong>Uploaded avatars stay on this phone and are never sent to a third party.</strong></p>\n\n<h3>4. Cross-border transfer</h3>\n<p><strong>If the third-party service you configure is located outside mainland China, your personas and messages will be transferred outside mainland China.</strong> That transfer is initiated by you and directed at the recipient you chose. <strong>We recommend choosing a provider inside mainland China where possible</strong>, or confirming the overseas provider's data-storage region and level of protection first. Please avoid entering ID numbers, bank account details, medical information or your precise address in conversations.</p>\n\n<h3>5. Where we ask for separate consent</h3>\n<p>The following are <strong>consented to separately and are not bundled into this agreement</strong>. You may decline any of them without losing access to other features:</p>\n<p>· Before you configure an API and start chatting — we tell you that personas and messages will be sent to the third party you choose;<br>\n· When you enable “Generate with AI” for a scheduled greeting — we tell you that the character's persona and the greeting will be sent at the set time;<br>\n· If a future version introduces location, photo-library or other new permissions — we state the purpose and scope.</p>\n\n<h3>6. AI-generated content is labelled</h3>\n<p><strong>The other side of an AI conversation is not a real human.</strong> The chat screen always displays an “AI” marker and visually distinguishes AI replies from what you typed. <strong>You must not deliberately remove, alter or conceal that marker</strong>, and you must not lead others to believe AI output was written by a real person.</p>\n<p>AI content may be wrong, biased or out of date, and must not be used as a basis for medical, legal or financial decisions. If you feel distressed, please seek professional help.</p>\n\n<h3>7. How data is stored and protected</h3>\n<p><strong>OpenCompanion uses local storage only.</strong> The developer runs no account system, collects no phone numbers, email addresses or identity documents, performs no cross-site tracking, and never sells or rents your personal information.</p>\n<p><strong>Safeguards</strong>: your API key is encrypted with a non-exportable AES-256 key held in the Android Keystore; data lives in the app's private sandbox, which other apps cannot read; cloud backup is excluded by default; notification permission is requested only if you enable scheduled greetings.</p>\n<p><strong>Limits</strong>: no safeguard can protect against a device that is already unlocked, already infected with malware, or whose operating system has been compromised. That risk is outside the developer's control.</p>\n\n<h3>8. Your rights</h3>\n<p>You can exercise all of the following directly on the device, without applying to the developer: <strong>access</strong> all personas and chats; <strong>correct</strong> personas and avatars; <strong>delete</strong> an individual character; <strong>erase everything</strong> (Me → Delete all data); <strong>withdraw consent</strong> by turning off features that require transmission, such as AI-generated greetings.</p>\n<p>Because the developer holds none of your data, there is no access or deletion request for you to submit to the developer.</p>\n\n<h3>9. Your responsibilities</h3>\n<p>You are solely responsible for the personas you create, the avatars you upload and the content you enter. You agree not to create or distribute unlawful content, not to use another person's name or likeness without permission, and not to base a character on a real person without their authorisation. You bear the legal consequences of breaching these commitments.</p>\n\n<h3>10. Minors</h3>\n<p><strong>If you are under 14, a guardian must read and accept this agreement on your behalf before you may use the app.</strong> If you are between 14 and 18, you should use it under a guardian's guidance.</p>\n<p>This app does not actively collect children's personal information. If you enter a name, school or address yourself, that information is stored on this device and may be sent to a third party along with a conversation. Guardians should tell children not to reveal identifying details in chat, and can erase all data at any time.</p>\n\n<h3>11. Notifications and permissions</h3>\n<p>Scheduled greetings are <strong>local notifications</strong>. Fixed-text greetings work fully offline; AI-generated greetings must be enabled per greeting and will only send the persona and topic to a third party at the scheduled time. <strong>This version collects no location data and uses no third-party push service.</strong></p>\n\n<h3>12. Limitation of liability</h3>\n<p>The app is provided “as is”, with no guarantee of uninterrupted or error-free operation. To the fullest extent permitted by law, we are not liable for indirect losses or data loss, and total compensation is limited to the amount you actually paid (the app is free).</p>\n<p><strong>The following are not subject to that limit</strong>: damage caused by the developer's wilful misconduct or gross negligence; personal injury; disclosure or alteration of your personal information caused by a breach of data-protection duties; and any other case where the law prohibits exclusion of liability. <strong>Nothing in this agreement excludes or limits the consumer rights or personal-information rights you hold under law.</strong></p>\n\n<h3>13. Miscellaneous</h3>\n<p>The source code is released under the MIT licence. This agreement is governed by the laws of the People's Republic of China, and disputes fall to the competent court at the defendant's domicile. This agreement is published in Chinese, English and Japanese, and the three versions are intended to be identical. <strong>Where a discrepancy or ambiguity exists, the Chinese version prevails.</strong> If any clause is held invalid, the remaining clauses stay in force.</p>\n\n<p style=\"margin-top:18px\"><strong>Before tapping, please confirm</strong>: (1) you have read and understood all of the above; (2) you understand that you pay the third-party AI service yourself; (3) you understand that personas and messages are sent to the third party you choose, and that an overseas provider means a cross-border transfer; (4) you accept responsibility for the characters you create and the content you enter; (5) you have full legal capacity, or are using the app with a guardian's consent.</p>", "ja": "<p><strong>本規約をよくお読みいただき、内容を十分にご理解ください。特に、太字で示した責任の免除・制限に関する条項、およびデータの第三者送信に関する説明にご注意ください。</strong></p>\n\n<h3>1. 本規約の位置づけ</h3>\n<p>本規約は、OpenCompanion（以下「本アプリ」）の利用に関し、あなたと本アプリの開発者との間で成立する契約です。チェックを入れて「同意します」をタップした時点で、本規約のすべてに同意したものとみなします。<strong>同意されない場合は「同意しない」をタップし、本アプリの利用を中止してください。</strong></p>\n\n<h3>2. 本アプリは AI を提供しません</h3>\n<p><strong>本アプリ自体に AI の推論機能はありません。</strong>会話および生成される内容は、すべてあなたが自分で設定した第三者 AI サービスによって生成されます。その利用料金はあなたが負担し、API キーの管理もあなたの責任となります。本アプリは、当該サービスの可用性や出力の正確性について保証しません。</p>\n\n<h3>3. データの送信先</h3>\n<p>本アプリは「ご自身の API キーを持ち込む」方式を採用しているため、<strong>実際の送信先は、あなたが入力した API アドレスによって決まります</strong>。開発者がすべての送信先を事前に列挙することはできません。判断の材料として、以下を説明します。</p>\n<p><strong>想定される送信先の種類</strong>：OpenAI API プロトコルに対応した大規模言語モデルの提供事業者。中国大陸内の事業者（DeepSeek、Moonshot、智譜、阿里雲通義など）および中国大陸外の事業者（OpenAI、Anthropic、Google など）、さらに自作・中継された互換エンドポイントも含まれます。これらは例示であり、推奨でも、開発者との提携関係を示すものでもありません。</p>\n<p><strong>送信される内容</strong>：</p>\n<p>· <strong>チャット時</strong> — キャラクター設定、会話履歴の全体、今回入力したメッセージ<br>\n· <strong>キャラ設定の生成時</strong> — 入力した名前、説明、追加の指示<br>\n· <strong>AI 定時メッセージの送信時</strong> — そのキャラクターの設定と、メッセージの内容</p>\n<p><strong>送信されないもの</strong>：端末情報、位置情報、連絡先、写真、インストール済みアプリの一覧。<strong>アップロードしたアイコンは端末内にのみ保存され、第三者へ送信されることはありません。</strong></p>\n\n<h3>4. 越境移転について</h3>\n<p><strong>設定した第三者サービスが中国大陸外にある場合、キャラクター設定と会話内容は中国大陸外へ移転されます。</strong>この移転はあなた自身の操作により、あなたが選んだ送信先に対して行われます。<strong>可能な限り中国大陸内の事業者を選ぶか</strong>、海外事業者のデータ保存地域と保護水準を事前にご確認ください。会話の中で、身分証番号・銀行口座・病歴・正確な住所などを入力しないでください。</p>\n\n<h3>5. 個別の同意をお願いする場面</h3>\n<p>以下の事項は<strong>本規約への同意とは別に、個別に同意していただきます</strong>。いずれかを断っても、他の機能は引き続きご利用いただけます。</p>\n<p>· API を設定して会話を始める前 — キャラクター設定と会話内容が、あなたが選んだ第三者へ送信されることをお伝えします<br>\n· 定時メッセージで「AI で生成する」を有効にする時 — 指定時刻にキャラクター設定とメッセージ内容が送信されることをお伝えします<br>\n· 将来のバージョンで位置情報・写真ライブラリなどの新しい権限を追加する場合 — 目的と範囲を明示します</p>\n\n<h3>6. AI 生成コンテンツの表示</h3>\n<p><strong>AI との会話の相手は実在の人間ではありません。</strong>会話画面には常に「AI」の表示があり、AI の返信とあなたの入力は視覚的に区別されます。<strong>この表示を故意に削除・改変・隠蔽してはなりません</strong>。また、AI の出力を実在の人物が書いたものであるかのように他者に示してはなりません。</p>\n<p>AI の生成内容は誤っていたり、偏っていたり、古い情報であったりする可能性があります。医療・法律・金融上の判断の根拠として使用しないでください。気分の落ち込みが続く場合は、専門家への相談をおすすめします。</p>\n\n<h3>7. データの保存と保護</h3>\n<p><strong>本アプリは端末内にのみデータを保存します。</strong>開発者はアカウント制度を持たず、電話番号・メールアドレス・身分証明書などを収集せず、サイトをまたぐ追跡も行わず、あなたの個人情報を販売・貸与することもありません。</p>\n<p><strong>講じている措置</strong>：API キーは Android Keystore が保持する持ち出し不可の AES-256 鍵で暗号化されます。データはアプリ専用のサンドボックスに置かれ、他のアプリからは読めません。クラウドバックアップは既定で対象外です。通知権限は、定時メッセージを有効にした場合にのみ要求します。</p>\n<p><strong>限界</strong>：端末のロックが解除されている状態、マルウェアに感染している状態、OS 自体が改変されている状態までは防げません。これらは開発者の管理が及ばない範囲です。</p>\n\n<h3>8. あなたの権利</h3>\n<p>以下はすべて端末上で直接行えます。開発者への申請は不要です。<strong>参照</strong>（すべてのキャラ設定と会話）、<strong>訂正</strong>（キャラ設定とアイコン）、<strong>削除</strong>（個別のキャラクター）、<strong>全消去</strong>（マイページ → アカウントを削除）、<strong>同意の撤回</strong>（AI 生成の定時メッセージなど、送信を伴う機能をオフにする）。</p>\n<p>開発者はあなたのデータを一切保持していないため、開発者に対して開示請求や削除請求を行う必要はありません。</p>\n\n<h3>9. あなたの責任</h3>\n<p>作成したキャラクター、アップロードしたアイコン、入力した内容については、すべてあなたが責任を負います。違法な内容を作成・配布しないこと、他人の氏名や肖像を無断で使用しないこと、実在の人物をモデルにする場合は本人の許諾を得ることをお約束ください。これらの違反により生じた法的結果はあなたが負担します。</p>\n\n<h3>10. 未成年者の利用</h3>\n<p><strong>14 歳未満の方は、保護者が本規約を代読し同意したうえでご利用ください。</strong>14 歳以上 18 歳未満の方は、保護者の指導のもとでご利用ください。</p>\n<p>本アプリは児童の個人情報を積極的に収集しません。お子様自身が名前・学校・住所などを入力した場合、その情報は端末内に保存され、会話とともに第三者へ送信される可能性があります。保護者の方は、会話の中で個人を特定できる情報を入力しないようお子様にお伝えください。データはいつでもすべて消去できます。</p>\n\n<h3>11. 通知と権限</h3>\n<p>定時メッセージは<strong>ローカル通知</strong>です。固定文のメッセージは完全にオフラインで動作します。AI 生成のメッセージはメッセージごとに有効化が必要で、指定時刻にのみキャラクター設定と内容を第三者へ送信します。<strong>本バージョンは位置情報を収集せず、第三者のプッシュサービスも使用しません。</strong></p>\n\n<h3>12. 責任の制限</h3>\n<p>本アプリは「現状のまま」提供され、中断なく動作すること、誤りがないことを保証しません。法律で認められる最大限の範囲で、間接的な損害およびデータの喪失について責任を負わず、賠償総額はあなたが実際に支払った金額（本アプリは無償のため零）を上限とします。</p>\n<p><strong>以下の場合は上記の制限を受けません</strong>：開発者の故意または重大な過失による損害、人身への損害、データ保護義務違反によりあなたの個人情報が漏えい・改変された場合、その他法律上責任の免除が認められない場合。<strong>本規約のいかなる内容も、法律上あなたに認められた消費者としての権利および個人情報に関する権利を排除・制限するものではありません。</strong></p>\n\n<h3>13. その他</h3>\n<p>本アプリのソースコードは MIT ライセンスで公開されています。本規約は中華人民共和国の法律に準拠し、紛争は被告の住所地を管轄する裁判所に帰属します。本規約は中国語・英語・日本語の三言語で提供され、内容は同一であることを意図しています。<strong>各言語版の間に疑義または矛盾がある場合は、中国語版が優先します。</strong>いずれかの条項が無効とされた場合でも、残りの条項は引き続き有効です。</p>\n\n<p style=\"margin-top:18px\"><strong>タップする前にご確認ください</strong>：(1) 上記すべてを読み理解しました。(2) 第三者 AI サービスの利用料金は自分が負担することを理解しました。(3) キャラクター設定と会話内容が自分で選んだ第三者へ送信され、海外の事業者の場合は越境移転となることを理解しました。(4) 作成するキャラクターと入力する内容について自分が責任を負うことに同意します。(5) 自分は完全な行為能力を有しているか、保護者の同意を得て利用しています。</p>"};
+
+/* ═══════════════════════════════════════════════════════
+   语言
+   ═══════════════════════════════════════════════════════
+
+   三种语言打包在同一个文件里，不联网取语言包 —— 断网也能切，
+   不会出现「切了语言界面半中半英」的中间态。
+
+   静态文案走 HTML 属性（data-i18n / data-i18n-ph / data-i18n-html），
+   JS 动态生成的文案走 t()。两边都由 applyLang() 一次刷完。
+   ═══════════════════════════════════════════════════════ */
+const LANGS = [
+  {key:'zh', native:'简体中文', latin:'Chinese'},
+  {key:'en', native:'English',   latin:'English'},
+  {key:'ja', native:'日本語',     latin:'Japanese'}
+];
+const LANG_KEY = 'oc_lang';
+
+let LANG = 'zh';
+
+function t(key, vars) {
+  const tbl = I18N[LANG] || I18N.zh;
+  let s = tbl[key];
+  if (s == null) s = I18N.zh[key];
+  if (s == null) s = key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
+  return s;
+}
+
+/* 把带标记的 DOM 全部刷成本语言。
+   三种标记分工：正文、占位符、内嵌 HTML（协议与告知里有加粗等标记）。 */
+function applyLang() {
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    el.placeholder = t(el.dataset.i18nPh);
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+
+  // 协议正文与正文里的语言列表由 JS 渲染，属性刷不到
+  const cb = document.getElementById('consentBody');
+  if (cb && cb.dataset.lang !== LANG) { cb.innerHTML = AGREE_HTML[LANG]; cb.dataset.lang = LANG; }
+  const ab = document.getElementById('termsBody');
+  if (ab) { ab.innerHTML = AGREE_HTML[LANG]; }
+
+  // 「我」页那行显示的是当前语言的母语名，本身不翻译
+  const rl = document.getElementById('rowLangName');
+  if (rl) {
+    const cur = LANGS.filter(l => l.key === LANG)[0] || LANGS[0];
+    rl.textContent = cur.native;
+  }
+
+  // 由 JS 生成的内容（列表、主题名、问候）重跑一遍
+  if (typeof window.__ocRefresh === 'function') window.__ocRefresh();
+}
+
+function setLang(key, opts) {
+  if (!I18N[key]) key = 'zh';
+  LANG = key;
+  if (!opts || opts.save !== false) {
+    try { localStorage.setItem(LANG_KEY, key); } catch (e) {}
+  }
+  if (opts && opts.silent) return;
+  applyLang();
+}
+
+function savedLang() {
+  try { return localStorage.getItem(LANG_KEY) || ''; } catch (e) { return ''; }
+}
+
+/* 首次进入时猜一下：系统是英文/日文就默认那个，但用户随时能改 */
+function guessLang() {
+  let nav = '';
+  try { nav = (navigator.language || navigator.userLanguage || '').toLowerCase(); } catch (e) {}
+  if (nav.indexOf('ja') === 0) return 'ja';
+  if (nav.indexOf('en') === 0) return 'en';
+  return 'zh';
+}
+
 /* ═══════════════════════════════════════════════════════
    弹簧动画引擎
    ═══════════════════════════════════════════════════════
@@ -1727,10 +2664,10 @@ function aiCall(messages, opts) {
         if (code >= 200 && code < 300) {
           resolve({ok: true, text: (j.choices[0].message.content || '').trim()});
         } else {
-          resolve({ok: false, error: '请求失败(' + code + ')：' + JSON.stringify(j).slice(0, 200)});
+          resolve({ok: false, error: t('err.request', {code: code}) + JSON.stringify(j).slice(0, 200)});
         }
       })
-      .catch(e => resolve({ok: false, error: '网络错误：' + e.message}));
+      .catch(e => resolve({ok: false, error: t('err.net') + e.message}));
   });
 }
 
@@ -1738,7 +2675,7 @@ function aiCall(messages, opts) {
 // 不预设任何服务商，一切由用户填写
 if (cfg.base_url) $('#base_url').value = cfg.base_url;
 if (cfg.model) $('#model').value = cfg.model;
-if (cfg.api_key) $('#api_key').placeholder = '已保存，留空不修改';
+if (cfg.api_key) $('#api_key').placeholder = t('w1.apiKeySaved');
 
 $('#btn-test').onclick = async () => {
   const b = $('#btn-test');
@@ -1748,14 +2685,14 @@ $('#btn-test').onclick = async () => {
     model: $('#model').value.trim()
   };
   if (!tmp.base_url || !tmp.model || !tmp.api_key) {
-    tip($('#m1'), false, '三项都填完整才能测试'); return;
+    tip($('#m1'), false, t('w1.errFill')); return;
   }
-  b.disabled = true; b.textContent = '测试中…';
+  b.disabled = true; b.textContent = t('w1.testing');
   const saveCfg = cfg; cfg = tmp;
-  const r = await aiCall([{role:'user', content:'回复两个字：正常'}], {temperature:0, maxTokens:20});
+  const r = await aiCall([{role:'user', content: t('w1.ping')}], {temperature:0, maxTokens:20});
   cfg = saveCfg;
-  b.disabled = false; b.textContent = '测试连接';
-  tip($('#m1'), r.ok, r.ok ? '连接成功：' + (r.text || '') : r.error);
+  b.disabled = false; b.textContent = t('w1.test');
+  tip($('#m1'), r.ok, r.ok ? t('w1.ok') + (r.text || '') : r.error);
 };
 
 /* 首次配置时的第三方传输告知（单独同意）。
@@ -1767,8 +2704,8 @@ $('#btn-next1').onclick = () => {
   const base_url = $('#base_url').value.trim();
   const model = $('#model').value.trim();
   const key = $('#api_key').value.trim();
-  if (!base_url || !model) { tip($('#m1'), false, '接口地址和模型名要填'); return; }
-  if (!key && !cfg.api_key) { tip($('#m1'), false, '请填 API Key'); return; }
+  if (!base_url || !model) { tip($('#m1'), false, t('w1.errNeed')); return; }
+  if (!key && !cfg.api_key) { tip($('#m1'), false, t('w1.errKey')); return; }
 
   const next = {base_url, model, api_key: key || cfg.api_key};
 
@@ -1821,31 +2758,21 @@ function startNewPersona() {
 }
 
 /* ══════════ ② 打磨人设 ══════════ */
-const ARCH_PROMPT = `你是一位角色设计专家。用户会给出一个角色名字和一句简短描述，
-请据此扩写成完整人设文档。
-
-必须包含：## 身份与背景 / ## 性格特质（每项配一句具体表现）/ ## 说话风格（含 3 句示例台词）
-/ ## 相处方式 / ## 边界与禁区。
-
-要求：
-- 角色名字必须使用用户给定的名字，不要自己另起；
-- 具体可执行，不要堆砌空泛形容词；
-- 直接输出文档本身，不要任何前言或解释；
-- 全程使用中文。`;
+const ARCH_PROMPT = () => t('prompt.arch');
 
 $('#btn-refine').onclick = async () => {
   const brief = $('#brief').value.trim();
   const name = $('#name').value.trim();
-  if (!name) { tip($('#m2'), false, '给角色起个名字'); return; }
-  if (!brief) { tip($('#m2'), false, '写一句描述吧'); return; }
+  if (!name) { tip($('#m2'), false, t('w2.errName')); return; }
+  if (!brief) { tip($('#m2'), false, t('w2.errBrief')); return; }
   const b = $('#btn-refine');
-  b.disabled = true; b.textContent = 'AI 正在写…可能需要 1-2 分钟';
+  b.disabled = true; b.textContent = t('w2.working');
   const r = await aiCall([
-    {role:'system', content: ARCH_PROMPT},
-    {role:'user', content: `角色名字：${name}\n简短描述：${brief}`}
+    {role:'system', content: ARCH_PROMPT()},
+    {role:'user', content: t('prompt.archUser', {name, brief})}
   ], {temperature:0.85, maxTokens:2000});
-  b.disabled = false; b.textContent = '让 AI 写完整人设';
-  if (r.ok) { $('#persona').value = r.text; show('#s3'); tip($('#m3'), true, '已生成，可以直接修改'); }
+  b.disabled = false; b.textContent = t('w2.refine');
+  if (r.ok) { $('#persona').value = r.text; show('#s3'); tip($('#m3'), true, t('w2.done')); }
   else tip($('#m2'), false, r.error);
 };
 // 返回：已配过 API 就回列表，否则回上一步（填 API）
@@ -1870,7 +2797,7 @@ let avatarData = '';
 $('#avatar').onchange = e => {
   const f = e.target.files[0];
   if (!f) return;
-  if (f.size > 3 * 1024 * 1024) { tip($('#m3'), false, '图片太大（超过 3MB），换一张小点的'); return; }
+  if (f.size > 3 * 1024 * 1024) { tip($('#m3'), false, t('w3.errBig')); return; }
   const fr = new FileReader();
   fr.onload = () => {
     // 缩到 256px，避免 SharedPreferences 撑爆
@@ -1891,7 +2818,7 @@ $('#avatar').onchange = e => {
 
 $('#btn-save').onclick = () => {
   const name = $('#name').value.trim();
-  if (!name) { tip($('#m3'), false, '缺名字'); return; }
+  if (!name) { tip($('#m3'), false, t('w3.errName')); return; }
   const id = 'p' + Date.now();
   const p = {
     id, name,
@@ -1925,9 +2852,9 @@ function renderList() {
           </svg>
         </div>
       </div>
-      <div style="font-size:16px;font-weight:800;margin-bottom:8px">还没有伴侣</div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:8px">${t('list.empty')}</div>
       <div style="font-size:13px;color:var(--dim);line-height:1.8">
-        点右上角的 + 新建一个<br>用一句话描述，AI 帮你写成完整人设</div>
+        ${t('list.emptyHint')}</div>
     </div>`;
   }
 
@@ -1935,8 +2862,8 @@ function renderList() {
     const h = p.history || [];
     const last = h.length ? h[h.length - 1] : null;
     const lastTxt = last
-      ? (last.role === 'user' ? '你：' : '') + String(last.content || '').replace(/\s+/g, ' ')
-      : '还没有聊过';
+      ? (last.role === 'user' ? t('list.you') : '') + String(last.content || '').replace(/\s+/g, ' ')
+      : t('list.noChat');
 
     const d = document.createElement('div');
     d.className = 'chatItem';
@@ -1946,7 +2873,7 @@ function renderList() {
       + `<div class="chatBody">
            <div class="chatTop">
              <span class="chatName">${esc(p.name)}</span>
-             <span class="chatTime">${h.length ? h.length + ' 条' : ''}</span>
+             <span class="chatTime">${h.length ? t('list.count', {n:h.length}) : ''}</span>
            </div>
            <div class="chatLast">${esc(lastTxt)}</div>
          </div>
@@ -1974,23 +2901,23 @@ $('#btnNewTop').onclick = () => startNewPersona();
 /* ══════════ 主题 ══════════ */
 // 主题清单：只存 key，颜色由 CSS 的 html[data-theme=...] 决定
 const THEMES = [
-  {key:'crimson',       name:'赤潮',    bg:'#0d0f14', ac:'#c41d3b', fg:'#f2f4f8'},
-  {key:'bauhaus',       name:'包豪斯',  bg:'#f2ede4', ac:'#d0202b', fg:'#111111'},
-  {key:'constructivism',name:'构成主义',bg:'#e8e4da', ac:'#c8102e', fg:'#100d0a'},
-  {key:'dada',          name:'达达',    bg:'#f4f1e8', ac:'#e8452c', fg:'#1a1815'},
-  {key:'pixel',         name:'像素',    bg:'#16162a', ac:'#3ddc84', fg:'#e8e8ff'},
-  {key:'ink',           name:'水墨',    bg:'#f3f0e8', ac:'#2b2b2b', fg:'#22201b'},
-  {key:'glitch',        name:'故障',    bg:'#0a0a0f', ac:'#00fff0', fg:'#f0f0ff'},
-  {key:'glass',         name:'液体玻璃',bg:'#12141d', ac:'#7c8dff', fg:'#f6f7ff'},
-  {key:'nordic',        name:'北欧',    bg:'#eef1f0', ac:'#3d6b5c', fg:'#1f2b28'},
-  {key:'terminal',      name:'终端',    bg:'#000a00', ac:'#33ff33', fg:'#33ff33'},
-  {key:'memphis',       name:'孟菲斯',  bg:'#fdf6ec', ac:'#ff4f7b', fg:'#1f1f1f'},
-  {key:'indigo',        name:'靛蓝',    bg:'#0a0f1c', ac:'#2f5cf5', fg:'#eef2fa'},
-  {key:'paper',         name:'纸白',    bg:'#f6f5f2', ac:'#b8232f', fg:'#1b1c1a'},
-  {key:'moss',          name:'苔绿',    bg:'#0b1210', ac:'#1f9d5c', fg:'#f0f6f1'},
-  {key:'amber',         name:'琥珀',    bg:'#12100c', ac:'#d4861c', fg:'#faf5ea'},
-  {key:'graphite',      name:'石墨',    bg:'#0c0d0e', ac:'#6a727a', fg:'#f0f1f2'},
-  {key:'sunset',        name:'日落',    bg:'#160e1f', ac:'#ff7a45', fg:'#fff0f6'},
+  {key:'crimson',bg:'#0d0f14', ac:'#c41d3b', fg:'#f2f4f8'},
+  {key:'bauhaus',bg:'#f2ede4', ac:'#d0202b', fg:'#111111'},
+  {key:'constructivism',bg:'#e8e4da', ac:'#c8102e', fg:'#100d0a'},
+  {key:'dada',bg:'#f4f1e8', ac:'#e8452c', fg:'#1a1815'},
+  {key:'pixel',bg:'#16162a', ac:'#3ddc84', fg:'#e8e8ff'},
+  {key:'ink',bg:'#f3f0e8', ac:'#2b2b2b', fg:'#22201b'},
+  {key:'glitch',bg:'#0a0a0f', ac:'#00fff0', fg:'#f0f0ff'},
+  {key:'glass',bg:'#12141d', ac:'#7c8dff', fg:'#f6f7ff'},
+  {key:'nordic',bg:'#eef1f0', ac:'#3d6b5c', fg:'#1f2b28'},
+  {key:'terminal',bg:'#000a00', ac:'#33ff33', fg:'#33ff33'},
+  {key:'memphis',bg:'#fdf6ec', ac:'#ff4f7b', fg:'#1f1f1f'},
+  {key:'indigo',bg:'#0a0f1c', ac:'#2f5cf5', fg:'#eef2fa'},
+  {key:'paper',bg:'#f6f5f2', ac:'#b8232f', fg:'#1b1c1a'},
+  {key:'moss',bg:'#0b1210', ac:'#1f9d5c', fg:'#f0f6f1'},
+  {key:'amber',bg:'#12100c', ac:'#d4861c', fg:'#faf5ea'},
+  {key:'graphite',bg:'#0c0d0e', ac:'#6a727a', fg:'#f0f1f2'},
+  {key:'sunset',bg:'#160e1f', ac:'#ff7a45', fg:'#fff0f6'},
 ];
 
 /* 每个风格的动效性格：读 CSS 变量，让弹簧跟着风格走。
@@ -2046,16 +2973,16 @@ function renderThemeGrid() {
   frame.className = 'tframe';
   g.appendChild(frame);
 
-  THEMES.forEach(t => {
+  THEMES.forEach(th => {
     const d = document.createElement('div');
-    d.className = 'tcard' + (t.key === curKey ? ' on' : '');
-    d.dataset.themeKey = t.key;
+    d.className = 'tcard' + (th.key === curKey ? ' on' : '');
+    d.dataset.themeKey = th.key;
     // 预览块：底色 + 一条主色 + 一个字形，比三个小方块好认得多
-    d.innerHTML = `<div class="tprev" style="background:${t.bg}">
-        <span class="tprevBar" style="background:${t.ac}"></span>
-        <span class="tprevTxt" style="color:${t.fg}">Aa</span>
-      </div><div class="tname">${t.name}</div>`;
-    d.onclick = () => applyTheme(t.key);
+    d.innerHTML = `<div class="tprev" style="background:${th.bg}">
+        <span class="tprevBar" style="background:${th.ac}"></span>
+        <span class="tprevTxt" style="color:${th.fg}">Aa</span>
+      </div><div class="tname">${t('thm.' + th.key)}</div>`;
+    d.onclick = () => applyTheme(th.key);
     g.appendChild(d);
   });
 
@@ -2259,8 +3186,8 @@ function closeAppearance() {
 
 // 设置主页那一行显示当前主题名
 function updateThemeRow() {
-  const t = THEMES.find(x => x.key === currentTheme());
-  const name = t ? t.name : '赤潮';
+  const th = THEMES.find(x => x.key === currentTheme());
+  const name = th ? t('thm.' + th.key) : t('thm.crimson');
   const a = $('#rowThemeName'); if (a) a.textContent = name;
   const b = $('#curThemeName'); if (b) b.textContent = name;
 }
@@ -2284,9 +3211,9 @@ function openChat(id) {
     const g = document.createElement('div');
     g.className = 'sys';
     g.style.cssText = 'padding:40px 20px;text-align:center;line-height:2';
-    g.innerHTML = `<div style="font-size:17px;font-weight:800;color:var(--fg);margin-bottom:8px">
-        和 ${esc(cur.name)} 的对话开始了</div>
-      <div style="font-size:12.5px;color:var(--dim)">说点什么吧，聊过的内容会记在手机上</div>`;
+    g.innerHTML = '<div style="font-size:17px;font-weight:800;color:var(--fg);margin-bottom:8px">'
+      + t('chat.startTitle', {name: esc(cur.name)}) + '</div>'
+      + '<div style="font-size:12.5px;color:var(--dim)">' + t('chat.startHint') + '</div>';
     $('#log').appendChild(g);
   }
   show('chat');
@@ -2366,16 +3293,14 @@ async function summarizeHistory(older, persona) {
   if (!older.length) return '';
 
   const lines = older.map(m => {
-    const role = m.role === 'user' ? '对方' : (persona.name || '我');
+    const role = m.role === 'user' ? t('prompt.roleOther') : (persona.name || t('prompt.roleMe'));
     const text = (m.content || '').trim().replace(/\n/g, ' ');
     return `${role}: ${text}`;
   });
 
   const r = await aiCall([
     {role:'system', content:
-      '你是一个对话摘要助手。把下面的对话压缩成简洁的要点，' +
-      '保留：双方的重要信息、约定、情绪变化、关系进展。' +
-      '用第三人称陈述，不超过 300 字。不要评论，只输出摘要。'},
+      t('prompt.summary') + t('prompt.summaryKeep') + t('prompt.summaryTail')},
     {role:'user', content: lines.join('\n')}
   ]);
 
@@ -2386,7 +3311,7 @@ async function summarizeHistory(older, persona) {
     .map(m => (m.content || '').trim().replace(/\n/g, ' '))
     .filter(Boolean)
     .map(t => t.slice(0, 40));
-  return '（较早的对话）' + bits.join(' / ');
+  return t('prompt.older') + bits.join(' / ');
 }
 
 /**
@@ -2429,27 +3354,35 @@ async function prepareContext(persona) {
  *
  * 所以：人设等固定内容放最前，随时间变化的时间戳放最后。
  */
+/* 星期名按语言拼：中文「星期三」、英文「Wednesday」、日文「水曜日」，
+   三种语言的构词规则完全不同，不能用一个模板套。 */
+function weekdayName(d) {
+  if (LANG === 'en') return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d];
+  if (LANG === 'ja') return '日月火水木金土'[d] + '曜日';
+  return '星期' + '日一二三四五六'[d];
+}
+
 function systemPrompt(p) {
   // ── 静态部分：同一角色永远相同，可被缓存 ──
-  let staticPart = `你现在扮演「${p.name}」。人设如下，请完全按照它回应：\n\n`
-       + `${p.persona || p.brief}\n\n`
-       + `始终以角色身份说话，不要提及自己是 AI 模型。回答自然口语化，不用列表，不长篇大论。`;
+  let staticPart = t('prompt.roleHead', {name:p.name}) + `\n\n`
+       + `${p.persona || p.brief}` + `\n\n`
+       + t('prompt.chatRules');
 
   // ── 摘要部分：变动频率低（仅在压缩时更新）──
   const summ = (p.summary || '').trim();
   if (summ) {
-    staticPart += `\n\n【此前对话的摘要】（用于延续记忆，不需要在回复里复述）\n${summ}`;
+    staticPart += '\n\n' + t('prompt.summaryHead') + `\n${summ}`;
   }
 
   // ── 动态部分：放末尾，不破坏前面的缓存前缀 ──
   const now = new Date();
-  const wd = '日一二三四五六'[now.getDay()];
+  const wd = weekdayName(now.getDay());
   const ts = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-'
            + String(now.getDate()).padStart(2,'0') + ' '
            + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
   return staticPart
-       + `\n\n【当前时间】${ts} 星期${wd}\n`
-       + `你可以参考这个时间调整语气，但不要念时间数据。`;
+       + '\n\n' + t('prompt.timeHead') + ts + ' ' + wd + '\n'
+       + t('prompt.timeNote');
 }
 
 async function doSend() {
@@ -2458,7 +3391,7 @@ async function doSend() {
   if (!text || busy || !cur) return;
   box.value = ''; busy = true; $('#send').disabled = true;
   addBubble(text, 'me'); scrollBottom();
-  const think = addBubble('正在输入…', 'sys');
+  const think = addBubble(t('chat.typing'), 'sys');
 
   // 按 token 预算取历史，必要时先做滚动摘要（会更新 cur.summary）
   cur.history = cur.history || [];
@@ -2479,7 +3412,7 @@ async function doSend() {
     }
     store.set('personas', personas);
   } else {
-    addBubble('出错了：' + r.error, 'sys');
+    addBubble(t('chat.error') + r.error, 'sys');
   }
   busy = false; $('#send').disabled = false;
   scrollBottom();
@@ -2499,7 +3432,7 @@ function renderSchedule() {
   if (!cur) { box.innerHTML = ''; return; }
   const rows = cur.schedule || [];
   if (!rows.length) {
-    box.innerHTML = '<div class="hint">还没有设置问候</div>';
+    box.innerHTML = '<div class="hint">' + t('ps.noSchedule') + '</div>';
     return;
   }
   box.innerHTML = '';
@@ -2508,13 +3441,13 @@ function renderSchedule() {
     d.className = 'gitem';
     d.innerHTML = `<div class="gt">${r.at}</div>
                    <div class="gc">${r.useAI !== false ? '✨ ' : ''}${esc(r.text || '')}</div>
-                   <button class="gdel">删</button>`;
+                   <button class="gdel">${t('ps.delShort')}</button>`;
     d.querySelector('.gdel').onclick = () => {
       cur.schedule = (cur.schedule || []).filter((_, j) => j !== i);
       saveScheduleToStore();
       renderSchedule();
       syncNativeAlarms();
-      toast('已删除');
+      toast(t('t.deleted'));
     };
     d.onclick = (ev) => {
       if (ev.target.classList.contains('gdel')) return;
@@ -2533,12 +3466,12 @@ function openGreetDialog(idx) {
   const dlg = $('#greetDialog');
   if (editingGreetIdx >= 0) {
     const r = (cur.schedule || [])[editingGreetIdx];
-    $('#greetTitle').textContent = '修改问候';
+    $('#greetTitle').textContent = t('gr.editTitle');
     $('#greetTime').value = r.at;
     $('#greetText').value = r.text || '';
     $('#greetUseAI').checked = r.useAI !== false;  // 旧数据默认开启
   } else {
-    $('#greetTitle').textContent = '添加问候';
+    $('#greetTitle').textContent = t('gr.addTitle');
     $('#greetTime').value = '08:00';
     $('#greetText').value = '';
     $('#greetUseAI').checked = true;
@@ -2555,15 +3488,16 @@ $('#greetCancel').onclick = closeGreetDialog;
 
 // 快捷选择
 document.querySelectorAll('#greetDialog .chip').forEach(c => {
-  c.onclick = () => { $('#greetText').value = c.dataset.t; };
+  // data-chip 存的是键名，要填进去的是该语言的完整句子
+  c.onclick = () => { $('#greetText').value = t(c.dataset.chip + 'v'); };
 });
 
 $('#greetSave').onclick = () => {
   const at = $('#greetTime').value;
   const text = $('#greetText').value.trim();
   const useAI = $('#greetUseAI').checked;
-  if (!at) { toast('请选择时间'); return; }
-  if (!text) { toast('请填写问候内容'); return; }
+  if (!at) { toast(t('gr.errTime')); return; }
+  if (!text) { toast(t('gr.errText')); return; }
   if (!cur.schedule) cur.schedule = [];
   if (editingGreetIdx >= 0) {
     cur.schedule[editingGreetIdx] = {at, text, useAI};
@@ -2575,7 +3509,7 @@ $('#greetSave').onclick = () => {
   renderSchedule();
   syncNativeAlarms();
   closeGreetDialog();
-  toast('已保存');
+  toast(t('t.saved'));
 };
 
 /**
@@ -2616,7 +3550,7 @@ function syncNativeAlarms() {
    所以这里不控制显隐，显隐由 show() 统一负责。 */
 function openSettings() {
   updateThemeRow();
-  const v = $('#rowVer'); if (v) v.textContent = 'v' + (currentVersion() || '0.1.1');
+  const v = $('#rowVer'); if (v) v.textContent = 'v' + (currentVersion() || '0.2.0');
   show('#sMe');
 }
 function closeSettings() { show('#sList'); }
@@ -2649,13 +3583,13 @@ $('#btnList').onclick = backToList;
 $('#btnSavePersona').onclick = () => {
   if (!cur) return;
   const nm = $('#setName').value.trim();
-  if (!nm) { toast('名字不能为空'); return; }
+  if (!nm) { toast(t('t.nameEmpty')); return; }
   cur.name = nm;
   cur.brief = $('#setBrief').value;
   cur.persona = $('#setPersona').value;
   store.set('personas', personas);
   $('#chNm').textContent = cur.name;
-  toast('已保存');
+  toast(t('t.saved'));
   closeSettings();
   renderList();
 };
@@ -2664,7 +3598,7 @@ $('#btnSavePersona').onclick = () => {
 $('#setAvFile').onchange = e => {
   const f = e.target.files[0];
   if (!f) { return; }
-  if (f.size > 3 * 1024 * 1024) { toast('图片太大（超过 3MB）'); return; }
+  if (f.size > 3 * 1024 * 1024) { toast(t('t.imgBig')); return; }
   const fr = new FileReader();
   fr.onload = () => {
     const img = new Image();
@@ -2682,7 +3616,7 @@ $('#setAvFile').onchange = e => {
         $('#chAv').src = data; $('#chAv').style.display = '';
         $('#chPh').style.display = 'none';
       }
-      toast('头像已更新');
+      toast(t('t.avatarOk'));
       renderList();
     };
     img.src = fr.result;
@@ -2694,14 +3628,14 @@ $('#setAvFile').onchange = e => {
 $('#btnExport').onclick = () => {
   if (!cur) return;
   const now = new Date();
-  let txt = `# 与 ${cur.name} 的对话\n导出于 ${now.toLocaleString()}\n\n`;
+  let txt = t('exp.title', {name:cur.name}) + '\n' + t('exp.at', {time:now.toLocaleString()}) + '\n\n';
   (cur.history || []).forEach(m => {
-    txt += `**${m.role === 'user' ? '我' : cur.name}**：${m.content}\n\n`;
+    txt += '**' + (m.role === 'user' ? t('exp.me') : cur.name) + '**：' + m.content + '\n\n';
   });
   const copy = () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(
-        () => toast('已复制到剪贴板'),
+        () => toast(t('t.copied')),
         () => fallback()
       );
     } else fallback();
@@ -2710,8 +3644,8 @@ $('#btnExport').onclick = () => {
     const ta = document.createElement('textarea');
     ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('已复制到剪贴板'); }
-    catch(e) { toast('复制失败，请手动记录'); }
+    try { document.execCommand('copy'); toast(t('t.copied')); }
+    catch(e) { toast(t('t.copyFail')); }
     document.body.removeChild(ta);
   };
   copy();
@@ -2720,12 +3654,12 @@ $('#btnExport').onclick = () => {
 /* 清除记录 */
 $('#btnClear').onclick = () => {
   if (!cur) return;
-  if (!confirm('清空和 ' + cur.name + ' 的全部聊天记录？不能撤销，建议先导出。')) return;
+  if (!confirm(t('cf.clearChat', {name:cur.name}))) return;
   cur.history = [];
   store.set('personas', personas);
   $('#log').innerHTML = '';
-  addBubble('记录已清空', 'sys');
-  toast('已清除');
+  addBubble(t('bubble.cleared'), 'sys');
+  toast(t('t.cleared'));
   closeSettings();
   renderList();
 };
@@ -2733,9 +3667,9 @@ $('#btnClear').onclick = () => {
 /* 删除人物：输入名字二次确认 */
 $('#btnDelete').onclick = () => {
   if (!cur) return;
-  const input = prompt('删除「' + cur.name + '」会连同人设、头像、全部对话一起删除，无法恢复。\n\n确认请输入它的名字：');
+  const input = prompt(t('cf.deleteTitle', {name:cur.name}));
   if (input === null) return;
-  if (input.trim() !== cur.name) { toast('名字不对，已取消'); return; }
+  if (input.trim() !== cur.name) { toast(t('t.nameWrong')); return; }
   personas = personas.filter(p => p.id !== cur.id);
   store.set('personas', personas);
   closeSettings();
@@ -2743,7 +3677,7 @@ $('#btnDelete').onclick = () => {
   cur = null;
   if (!personas.length) { show('#s2'); }
   else { renderList(); show('#sList'); }
-  toast('已删除');
+  toast(t('t.deleted'));
 };
 
 /* 安卓返回键：优先关面板 */
@@ -2855,7 +3789,9 @@ async function runSplash() {
     await wait(800);
     sp.style.display = 'none';
     splashDone = true;
-    enterApp();
+    // 老用户同样要经过语言页：0.1.x 升上来的没有语言记录，
+    // 不选一次就会一直跟着系统语言走，跟他原来看到的中文界面对不上。
+    afterSplash();
     return;
   }
 
@@ -2879,7 +3815,7 @@ async function runSplash() {
   await wait(170);
   sp.style.display = 'none';
   splashDone = true;
-  showConsent();
+  afterSplash();
 }
 
 $('#splash').onclick = () => {
@@ -2887,9 +3823,140 @@ $('#splash').onclick = () => {
   splashDone = true;
   blackout.classList.remove('on');
   $('#splash').style.display = 'none';
-  showConsent();
+  afterSplash();
 };
 setTimeout(() => { const h = $('#skipHint'); if (h) h.classList.add('in'); }, 1200);
+
+
+/* ══════════ 语言选择 ══════════
+   第一次进入时先选语言 —— 在协议门之前，因为「同意协议」这件事
+   必须用用户看得懂的语言呈现，否则同意无效。
+   之后从「我 → 语言」进来是 change 模式：选完回「我」，可取消。 */
+let langMode = 'first';
+
+function renderLangList() {
+  const box = $('#langList');
+  box.innerHTML = '';
+  LANGS.forEach(L => {
+    const b = document.createElement('button');
+    b.className = 'lpRow' + (L.key === LANG ? ' on' : '');
+    b.innerHTML = '<span class="lpNative">' + L.native + '</span>'
+                + '<span class="lpLatin">' + L.latin + '</span>';
+    b.onclick = () => {
+      setLang(L.key);
+      box.querySelectorAll('.lpRow').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      // 停一下让用户看到选择生效，再往下走
+      setTimeout(() => {
+        $('#langPick').classList.remove('on');
+        if (langMode === 'change') { show('#sMe'); return; }
+        // 老用户协议已经同意过，不该因为换了语言被要求再同意一次
+        if (agreedAlready()) enterApp();
+        else showConsent();
+      }, 160);
+    };
+    box.appendChild(b);
+  });
+}
+
+function showLangPick(mode) {
+  langMode = mode || 'first';
+  $('#lpCancel').style.display = langMode === 'change' ? 'block' : 'none';
+  renderLangList();
+  $('#langPick').classList.add('on');
+}
+
+$('#lpCancel').onclick = () => {
+  $('#langPick').classList.remove('on');
+  show('#sMe');
+};
+
+$('#btnLang').onclick = () => showLangPick('change');
+
+/* ══════════ 快速开始 ══════════
+   协议同意之后、真正使用之前，用四屏讲清楚「这是什么、AI 从哪来、
+   数据在哪、怎么开始」。跳过的用户不会再看第二遍。 */
+let qsIdx = 0;
+const QS_TOTAL = 4;
+const QS_FLAG = 'oc_qs_done';
+
+function quickStartDone() { try { return localStorage.getItem(QS_FLAG) === '1'; } catch(e) { return false; } }
+function finishQuickStart() { try { localStorage.setItem(QS_FLAG, '1'); } catch(e) {} }
+
+function renderQuickStart() {
+  const i = qsIdx + 1;
+  $('#qsNum').textContent = String(i).padStart(2, '0');
+  $('#qsTitle').textContent = t('qs.' + i + 't');
+  $('#qsText').textContent = t('qs.' + i + 'b');
+  $('#qsStep').textContent = t('qs.step', {i: i, n: QS_TOTAL});
+  $('#qsNext').textContent = (qsIdx === QS_TOTAL - 1) ? t('qs.start') : t('qs.next');
+
+  const dots = $('#qsDots');
+  dots.innerHTML = '';
+  for (let k = 0; k < QS_TOTAL; k++) {
+    const d = document.createElement('div');
+    d.className = 'qsDot' + (k === qsIdx ? ' on' : '');
+    dots.appendChild(d);
+  }
+}
+
+function showQuickStart() {
+  qsIdx = 0;
+  renderQuickStart();
+  $('#quickStart').classList.add('on');
+}
+
+function closeQuickStart(goOn) {
+  finishQuickStart();
+  $('#quickStart').classList.remove('on');
+  if (goOn !== false) enterApp();
+}
+
+/* 翻页用弹簧而不是 CSS 过渡：连点「下一步」时当前速度会被带进下一段，
+   不会出现「点快了就卡一下」的顿感。 */
+function qsSwap(forward) {
+  const body = document.querySelector('#quickStart .qsBody');
+  const dir = forward ? 1 : -1;
+  const dur = 0.34, bounce = 0.1;
+
+  // 先快速退出：往相反方向让开
+  Spring.to(0, -14 * dir, v => {
+    body.style.transform = 'translateY(' + v + 'px)';
+    body.style.opacity = String(Math.max(0, 1 - Math.abs(v) / 14));
+  }, { duration: 0.14, bounce: 0, restDelta: 0.4, restSpeed: 4,
+       onRest: () => {
+         renderQuickStart();
+         // 再从另一侧弹回原位
+         Spring.to(16 * dir, 0, v => {
+           body.style.transform = 'translateY(' + v + 'px)';
+           body.style.opacity = String(Math.min(1, Math.max(0, 1 - Math.abs(v) / 16)));
+         }, { duration: dur, bounce: bounce,
+              onRest: () => { body.style.transform = ''; body.style.opacity = ''; } });
+       } });
+}
+
+$('#qsNext').onclick = () => {
+  if (qsIdx < QS_TOTAL - 1) { qsIdx++; qsSwap(true); }
+  else closeQuickStart();
+};
+$('#qsSkip').onclick = () => closeQuickStart();
+
+/* 语言切换后，由 JS 渲染过的内容要重刷一遍 */
+window.__ocRefresh = function () {
+  try { if (personas.length) renderList(); } catch (e) {}
+  try { if (document.getElementById('quickStart').classList.contains('on')) renderQuickStart(); } catch (e) {}
+  try { if (typeof renderThemeGrid === 'function') renderThemeGrid(); } catch (e) {}
+  try { if (typeof updateThemeRow === 'function') updateThemeRow(); } catch (e) {}
+  try { if (cur && typeof renderSchedule === 'function') renderSchedule(); } catch (e) {}
+};
+
+/* 启动动画结束后：没选过语言就先选语言，选过就直接进协议门 */
+function afterSplash() {
+  const saved = savedLang();
+  if (!saved) { showLangPick('first'); return; }
+  setLang(saved, {save: false});
+  showConsent();
+}
 
 /* ══════════ 协议门 ══════════ */
 const consentEl = $('#consent');
@@ -2899,66 +3966,9 @@ const warnEl = $('#warn');
 const byeEl = $('#bye');
 
 // 协议正文（与电脑端一致的精简版，完整版见 docs/用户协议.md）
-const AGREEMENT_HTML = `
-<p><strong>请您务必审慎阅读、充分理解本协议各条款内容，特别是以加粗标注的免除或限制责任条款、以及数据向第三方传输的说明。</strong></p>
-
-<h3>一、协议的性质与接受</h3>
-<p>本协议是您与 OpenCompanion 开发者之间就使用本软件订立的具有法律约束力的协议。您勾选并点击「我已阅读并同意」，即表示已完整阅读并接受全部条款。<strong>如不同意，请点击「不同意，退出」并停止使用。</strong></p>
-
-<h3>二、本软件不提供人工智能能力</h3>
-<p><strong>本软件自身不提供任何人工智能推理能力。</strong>全部对话与内容生成均由您自行配置的第三方 AI 服务完成，费用与密钥安全由您承担。本软件不对第三方的可用性与输出准确性作任何保证。</p>
-
-<h3>三、数据会发送给谁</h3>
-<p>本软件采用「自带密钥」方式，<strong>实际接收方由您填写的接口地址决定</strong>，开发者无法预先穷尽所有可能。为便于您判断，我们说明如下：</p>
-<p><strong>可能的接收方类型</strong>：兼容 OpenAI 接口协议的大模型服务商，包括境内服务商（如深度求索、月之暗面、智谱、阿里云通义等）与境外服务商（如 OpenAI、Anthropic、Google 等），以及任何自建或代理的兼容接口。上述仅为说明，不构成推荐，也不表示开发者与之存在合作关系。</p>
-<p><strong>发送的数据范围</strong>：</p>
-<p>· <strong>AI 对话时</strong> —— 角色人设、完整对话历史、您本次输入的内容；<br>
-· <strong>生成人设时</strong> —— 您填写的名字、描述与补充要求；<br>
-· <strong>AI 生成问候时</strong> —— 该角色设定与该条问候主题。</p>
-<p><strong>不会发送</strong>：设备标识、位置、通讯录、相册、已安装应用列表。<strong>上传的头像只存在本机，不会发送给第三方。</strong></p>
-
-<h3>四、数据出境提示</h3>
-<p><strong>若您配置的第三方服务位于中国大陆境外，您的人设与对话内容将传输至境外。</strong>该传输由您发起并指向您选定的接收方。<strong>建议优先选择境内服务商</strong>，或事先确认境外服务商的数据存储地区与保护水平。请避免在对话中提供身份证号、银行账户、健康状况、精确住址等敏感个人信息。</p>
-
-<h3>五、需要单独同意的情形</h3>
-<p>以下事项会<strong>单独征得您的同意，不与本协议捆绑</strong>，您可以拒绝而不影响其他功能：</p>
-<p>· 首次配置 API 并开始对话前 —— 告知人设与对话将发送至您选择的第三方；<br>
-· 开启「AI 生成问候」时 —— 告知该角色设定与主题将在到点时发送至第三方；<br>
-· 未来若引入定位、相册等新权限 —— 该权限的用途与范围。</p>
-
-<h3>六、AI 生成内容标识</h3>
-<p><strong>AI 对话的另一方并非真实人类。</strong>对话界面会持续显示「AI 生成」说明，并对 AI 回复与您输入的内容作视觉区分。<strong>您不得恶意删除、篡改或隐匿该标识</strong>，也不得使他人误认为 AI 内容出自真实人类。</p>
-<p>AI 内容可能存在错误、偏差或过时之处，不应作为医疗、法律、金融等专业决策依据。如感到心理不适，请及时寻求专业帮助。</p>
-
-<h3>七、数据如何存储与保护</h3>
-<p><strong>本软件采用本地存储架构</strong>，开发者不设账号系统，不收集手机号、邮箱、身份证件，不进行跨站追踪，不出售不出租您的任何个人信息。</p>
-<p><strong>安全措施</strong>：API 密钥加密存储于应用私有目录、数据存于应用沙盒（其他应用无法读取）、默认不参与云备份、仅在您开启定时通知时申请通知权限。</p>
-<p><strong>安全边界</strong>：上述措施无法抵御设备已被解锁、已被植入恶意软件或系统本身被攻破的情形。这类风险不在开发者控制范围内。</p>
-
-<h3>八、您的权利</h3>
-<p>您可以随时在本机直接行使以下权利，无需向开发者申请：<strong>查阅</strong>全部人设与对话；<strong>更正</strong>人设与头像；<strong>删除</strong>单个角色；<strong>清空全部数据</strong>（设置 → 我 → 注销账号）；<strong>撤回同意</strong>（关闭 AI 生成问候等需传输的功能）。</p>
-<p>由于开发者不持有您的任何数据，因此不存在需要向开发者提交的查阅或删除申请。</p>
-
-<h3>九、您的责任</h3>
-<p>您对所创建的人设、上传的头像与输入的内容负全部责任，承诺不制作、传播违法违规内容，不擅自使用他人姓名与肖像，不以真实人物创建角色而未取得授权。因违反上述承诺产生的法律责任由您承担。</p>
-
-<h3>十、未成年人保护</h3>
-<p><strong>若您未满 14 周岁，须由监护人代为阅读本协议并同意后方可使用</strong>；已满 14 周岁未满 18 周岁的，应在监护人指导下使用。</p>
-<p>本软件不主动收集儿童个人信息。若您自行输入姓名、学校、住址等信息，该信息存于本机并可能随对话发送至第三方。监护人应指导儿童勿在对话中透露身份信息，并可随时清空全部数据。</p>
-
-<h3>十一、通知与权限</h3>
-<p>定时通知为<strong>本地通知</strong>。固定文本模式完全离线；AI 生成模式需在每条问候中手动开启，到点才会将角色设定与主题发送至第三方。<strong>本版本不收集任何位置信息，也不使用任何第三方推送服务。</strong></p>
-
-<h3>十二、责任限制</h3>
-<p>本软件按「现状」提供，不保证不中断、无差错。在法律允许的最大范围内，对间接损失、数据丢失等不承担责任，赔偿总额以您实际支付的费用为限（本软件免费）。</p>
-<p><strong>但以下情形不受此限制</strong>：开发者的故意或重大过失、造成人身损害、违反数据保护义务导致您的个人信息被泄露或篡改、以及法律明确禁止排除责任的情形。<strong>本协议任何内容均不构成对您依法享有的消费者权益与个人信息权益的排除或限制。</strong></p>
-
-<h3>十三、其他</h3>
-<p>源代码以 MIT 许可证开源。本协议适用中华人民共和国法律，争议由被告住所地法院管辖。条款部分无效不影响其余条款效力。</p>
-
-<p style="margin-top:18px"><strong>点击前请确认</strong>：（一）已完整阅读并理解上述全部条款；（二）已理解需自行向第三方 AI 服务付费；（三）已理解人设与对话会发送至您选择的第三方，若为境外服务商则构成数据出境；（四）同意自行承担创建角色与输入内容的法律责任；（五）具备完全民事行为能力，或已在监护人同意下使用。</p>
-`;
-$('#consentBody').innerHTML = AGREEMENT_HTML;
+/* 协议正文按语言取自 AGREE_HTML，见文件顶部字典 */
+$('#consentBody').innerHTML = AGREE_HTML[LANG];
+$('#consentBody').dataset.lang = LANG;
 
 function showConsent() {
   consentEl.classList.add('on');
@@ -2978,7 +3988,9 @@ btnAgree.onclick = () => {
   // 放在这里是因为用户刚读完协议、最清楚为什么要这些权限
   try { if (hasNative && Native.requestPermissions) Native.requestPermissions(); } catch(e) {}
 
-  enterApp();
+  // 首次使用：先用四屏讲清楚这是什么，再进配置向导
+  if (!quickStartDone()) showQuickStart();
+  else enterApp();
 };
 $('#btnDecline').onclick = () => {
   consentEl.classList.remove('on');
@@ -2991,6 +4003,12 @@ $('#btnAgain').onclick = () => {
 };
 
 /* ══════════ 启动 ══════════ */
+
+/* 语言要在第一帧之前定下来，否则启动动画期间会闪一下中文。
+   先取已保存的选择；没有就用系统语言猜一个，用户在语言页还能改。 */
+LANG = savedLang() || guessLang();
+applyLang();
+
 runSplash();
 
 /* ══════════ 版本检查 ══════════ */
@@ -3016,7 +4034,7 @@ function currentVersion() {
   try {
     if (hasNative && Native.getVersion) return Native.getVersion();
   } catch(e) {}
-  return '0.1.1';
+  return '0.2.0';   // 浏览器预览用；真机读的是 AndroidManifest 里的 versionName
 }
 
 function updateEnabled() {
@@ -3035,11 +4053,11 @@ function renderUpdate(info) {
   if (!info) { area.innerHTML = ''; if (badge) badge.style.display = 'none'; return; }
 
   if (info.ok === false) {
-    area.innerHTML = '<div class="hint" style="color:#d93025">检查失败：' + (info.error || '网络错误') + '</div>';
+    area.innerHTML = '<div class="hint" style="color:#d93025">' + t('ab.failed') + (info.error || t('ab.netErr')) + '</div>';
     return;
   }
   if (!info.tag) {
-    area.innerHTML = '<div class="hint">还没有发布版本</div>';
+    area.innerHTML = '<div class="hint">' + t('ab.noRelease') + '</div>';
     return;
   }
 
@@ -3047,10 +4065,10 @@ function renderUpdate(info) {
     if (badge) badge.style.display = 'inline-block';
     area.innerHTML =
       '<div style="padding:10px 12px;background:#f0f7ff;border-radius:var(--r);font-size:13px">'
-      + '<div style="font-weight:600;margin-bottom:6px">发现新版本 ' + esc(info.tag) + '</div>'
+      + '<div style="font-weight:600;margin-bottom:6px">' + t('ab.foundNew') + ' ' + esc(info.tag) + '</div>'
       + '<div style="display:flex;gap:8px;margin-top:8px">'
-      + (info.apk ? '<button class="sbtn" id="btnGotoDownload" style="flex:1;margin:0">去下载</button>' : '')
-      + '<button class="sbtn" id="btnGotoReleases" style="flex:1;margin:0">查看更新说明</button>'
+      + (info.apk ? '<button class="sbtn" id="btnGotoDownload" style="flex:1;margin:0">' + t('ab.gotoDl') + '</button>' : '')
+      + '<button class="sbtn" id="btnGotoReleases" style="flex:1;margin:0">' + t('ab.gotoRel') + '</button>'
       + '</div></div>';
     if ($('#btnGotoDownload')) {
       $('#btnGotoDownload').onclick = () => openExternal(info.apk || GH_RELEASES);
@@ -3058,7 +4076,7 @@ function renderUpdate(info) {
     $('#btnGotoReleases').onclick = () => openExternal(info.page || GH_RELEASES);
   } else {
     if (badge) badge.style.display = 'none';
-    area.innerHTML = '<div class="hint" style="color:#16a34a">已是最新版本</div>';
+    area.innerHTML = '<div class="hint" style="color:#16a34a">' + t('ab.latest') + '</div>';
   }
 }
 
@@ -3074,14 +4092,14 @@ function checkUpdate(manual) {
   if (!manual && !updateEnabled()) return;
 
   const area = $('#updateArea');
-  if (manual && area) area.innerHTML = '<div class="hint">正在检查…</div>';
+  if (manual && area) area.innerHTML = '<div class="hint">' + t('ab.checking') + '</div>';
   updateChecking = true;
 
   if (!(hasNative && Native.checkUpdate)) {
     updateChecking = false;
-    if (area) area.innerHTML = '<div class="hint">当前环境不支持自动检查，'
+    if (area) area.innerHTML = '<div class="hint">' + t('ab.notSupported') + ''
         + '<a href="#" id="btnGotoReleases2" style="color:var(--accent);text-decoration:underline">'
-        + '到 GitHub 查看</a></div>';
+        + t('ab.viewOnGithub') + '</a></div>';
     if ($('#btnGotoReleases2')) {
       $('#btnGotoReleases2').onclick = e => { e.preventDefault(); openExternal(GH_RELEASES); };
     }
@@ -3117,7 +4135,7 @@ if ($('#btnCheckUpdate')) {
 const termsSheet = $('#termsSheet');
 $('#btnTerms').onclick = e => {
   e.preventDefault();
-  $('#termsBody').innerHTML = AGREEMENT_HTML;   // 与首次同意时同一份正文
+  $('#termsBody').innerHTML = AGREE_HTML[LANG];   // 与首次同意时同一份正文
   $('#termsBody').scrollTop = 0;
   termsSheet.classList.add('on');
 };
@@ -3175,7 +4193,8 @@ $('#btnGithub').onclick = e => {
 };
 
 /* ══════════ 注销（两步确认）══════════ */
-const LOGOUT_PHRASE = '我已确认我要注销我的OpenCompanion账号';
+/* 注销确认短语随语言走：界面显示哪国语言，就比对哪国那句 */
+const LOGOUT_PHRASE = () => t('lo2.phrase');
 const logout1El = $('#logout1'), logout2El = $('#logout2');
 const logoutInput = $('#logoutInput'), logoutHint = $('#logoutHint');
 
@@ -3198,7 +4217,7 @@ logoutInput.addEventListener('input', () => { logoutHint.style.display = 'none';
 
 $('#logout2Ok').onclick = () => {
   const typed = logoutInput.value.trim();
-  if (typed !== LOGOUT_PHRASE) {
+  if (typed !== LOGOUT_PHRASE()) {
     logoutHint.style.display = 'block';
     logoutInput.focus();
     return;
@@ -3225,10 +4244,10 @@ $('#logout2Ok').onclick = () => {
     '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;'
     + 'height:100vh;gap:14px;font:15px -apple-system,PingFang SC,sans-serif;color:#f2f4f8;'
     + 'background:#0d0f14;text-align:center;padding:24px">'
-    + '<div style="font-size:17px;font-weight:600">账号已注销</div>'
-    + '<div style="font-size:13px;color:#6b7280">本机数据已全部删除</div>'
+    + '<div style="font-size:17px;font-weight:600">' + t('lo2.doneTitle') + '</div>'
+    + '<div style="font-size:13px;color:#6b7280">' + t('lo2.doneBody') + '</div>'
     + '<div style="margin-top:10px;font-size:13px;color:#4b6ef5;cursor:pointer" '
-    + 'onclick="location.reload()">重新开始</div></div>';
+    + 'onclick="location.reload()">' + t('lo2.restart') + '</div></div>';
 };
 
 [logout1El, logout2El].forEach(m => {
